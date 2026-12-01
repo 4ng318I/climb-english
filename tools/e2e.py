@@ -787,6 +787,66 @@ def prueba_juegos(navegador, url):
     print("")
 
 
+def prueba_punteria(navegador, url):
+    """Que vea lo bien que lo hace, sin que parezca una nota ni la hunda un dia malo."""
+    print("La punteria")
+    # Diez dias de juego: nueve buenos y HOY malo, para comprobar que el dia malo no
+    # tumba lo que ve.
+    dias = []
+    for i in range(1, 10):
+        dias.append({"date": "2026-11-%02d" % (20 + i - 1), "newWords": 4, "newSentences": 1,
+                     "wordSessions": 2, "sentenceSessions": 1, "minutes": 0, "grammar": 0,
+                     "tricks": 0, "rev": [20, 19], "lapses": 0, "free": 0, "retoWords": 0})
+    dias.append({"date": "2026-12-01", "newWords": 0, "newSentences": 0, "wordSessions": 0,
+                 "sentenceSessions": 0, "minutes": 0, "grammar": 0, "tricks": 0,
+                 "rev": [10, 2], "lapses": 6, "free": 0, "retoWords": 0})
+    semilla = SEMBRAR_PALABRAS.replace("days: [],", "days: " + json.dumps(dias) + ",", 1)
+    semilla = semilla.replace("bestStreak: 0", "bestStreak: 23", 1)
+    semilla = semilla.replace("(() => {",
+                              "(() => { if (localStorage.getItem('climbenglish:progress')) return;", 1)
+    ctx = navegador.new_context()
+    ctx.add_init_script(semilla)
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+
+    # --- Lo que ve Ana ---
+    page.goto(url + "#progress")
+    page.wait_for_selector(".panel.aim", timeout=25000)
+    aim = page.locator(".panel.aim").inner_text()
+    check("173" in aim, "ve sus aciertos de siempre (9x19 + 2 = 173): %r" % plano(aim)[:70])
+    check("23" in aim, "y su mejor racha")
+    check("%" not in aim, "NO ve ningun porcentaje: %r" % plano(aim)[:70])
+    feo = [x for x in ("mal", "fallo", "error", "suspen", "peor") if x in aim.lower()]
+    check(not feo, "ni ninguna palabra de castigo: %s" % feo)
+
+    # El dia malo de hoy no puede bajar el numero grande.
+    antes = page.evaluate("""async () => {
+      const { punteria } = await import('./js/core/path.js');
+      return punteria().aciertos; }""")
+    page.evaluate("""async () => {
+      const { state, save, today } = await import('./js/core/store.js');
+      const d = today(); d.rev = [d.rev[0] + 30, d.rev[1]]; d.lapses += 10; save();
+    }""")
+    despues = page.evaluate("""async () => {
+      const { punteria } = await import('./js/core/path.js');
+      return punteria().aciertos; }""")
+    check(despues >= antes, "un dia malo NO le baja el numero grande: %d -> %d" % (antes, despues))
+
+    # --- Lo que ve el adulto ---
+    page.goto(url + "#settings")
+    page.wait_for_selector(".settings", timeout=25000)
+    paneles = page.locator(".panel").all_inner_texts()
+    ritmo = [t for t in paneles if "viene bien el ritmo" in t.lower()]
+    check(len(ritmo) == 1, "hay un panel de ritmo en Mayores (%d)" % len(ritmo))
+    txt = ritmo[0] if ritmo else ""
+    check("%" in txt, "con el porcentaje de verdad: %r" % plano(txt)[:90])
+    check("caja" in txt.lower(), "y el reparto por cajas de repaso")
+    check(not errs, "sin errores de JavaScript: %s" % errs[:2])
+    ctx.close()
+    print("")
+
+
 def prueba_migracion(navegador, url):
     """Actualiza una tablet con progreso del esquema 1 y comprueba que no se pierde nada."""
     print("Actualizacion de una tablet con progreso guardado (esquema 1 -> 2)")
@@ -862,7 +922,7 @@ def main():
         if solo:
             sueltas = {'tandas': prueba_tandas, 'gym': prueba_gym,
                        'lagartija': prueba_lagartija, 'migracion': prueba_migracion,
-                       'voz': prueba_voz, 'reto': prueba_reto, 'juegos': prueba_juegos}
+                       'voz': prueba_voz, 'reto': prueba_reto, 'juegos': prueba_juegos, 'punteria': prueba_punteria}
             if solo not in sueltas:
                 print('--solo admite: %s' % ', '.join(sorted(sueltas)))
                 return 2
@@ -992,6 +1052,7 @@ def main():
         prueba_voz(navegador, url)
         prueba_reto(navegador, url)
         prueba_juegos(navegador, url)
+        prueba_punteria(navegador, url)
 
         print("Dias sin conexion y una semana sin abrir")
         Handler.publicaciones += 1      # se publica algo mientras la tablet esta apagada

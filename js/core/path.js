@@ -23,6 +23,33 @@ export const blockDone = b => {
   return ws.length > 0 && ws.every(w => state.words[w.id]);
 };
 
+// --- La puntería: lo bien que lo está haciendo ---
+// Los datos existen desde el principio y no se enseñaban en ninguna pantalla: por
+// palabra, `ok` y `seen`; por día, `rev: [intentos, aciertos]` y `lapses`.
+//
+// Dos reglas para que esto motive y no sea una nota de examen:
+//  1. El número grande son los ACIERTOS TOTALES, que solo suben. Un día malo no puede
+//     bajarlos, así que mirar la pantalla nunca puede doler.
+//  2. La puntería se mira sobre los ÚLTIMOS DÍAS, no sobre hoy. Así una tarde torcida
+//     apenas la mueve. Y a ella no se le enseña el porcentaje, sino una frase.
+export const VENTANA = 10;        // días que entran en la puntería
+
+export function punteria(dias = VENTANA) {
+  const ult = state.days.slice(-dias);
+  const intentos = ult.reduce((a, d) => a + (d.rev?.[0] || 0), 0);
+  const aciertos = ult.reduce((a, d) => a + (d.rev?.[1] || 0), 0);
+  const todos = state.days.reduce((a, d) => a + (d.rev?.[1] || 0), 0);
+  return {
+    aciertos: todos,                                  // total de siempre: solo sube
+    intentos,
+    recientes: aciertos,
+    pct: intentos ? Math.round(100 * aciertos / intentos) : null,
+    // Bandas anchas y a propósito generosas: la más baja sigue siendo de ánimo.
+    banda: !intentos ? 'nuevo' : aciertos / intentos >= 0.9 ? 'alta'
+      : aciertos / intentos >= 0.75 ? 'buena' : 'vas',
+  };
+}
+
 // --- Cuánto crecen los juegos ---
 // Hasta ahora emparejar eran 4 parejas supiera 40 palabras o 300: la dificultad era
 // plana desde el primer día, y eso cansa antes que la repetición. El tamaño sube con

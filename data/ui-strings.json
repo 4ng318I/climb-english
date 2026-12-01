@@ -999,5 +999,45 @@
     "es": "🎯 Demostrar que ya me lo sé",
     "en": "",
     "from": 100
+  },
+  "aim_title": {
+    "es": "Tu puntería",
+    "en": "Your aim",
+    "from": 45
+  },
+  "aim_hits": {
+    "es": "aciertos",
+    "en": "right",
+    "from": 30
+  },
+  "aim_streak": {
+    "es": "seguidos, tu récord",
+    "en": "in a row, your record",
+    "from": 45
+  },
+  "aim_alta": {
+    "es": "¡Estás apuntando finísimo! Casi no se te escapa ninguna.",
+    "en": "",
+    "from": 100
+  },
+  "aim_buena": {
+    "es": "Vas muy bien. Se te quedan casi todas.",
+    "en": "",
+    "from": 100
+  },
+  "aim_vas": {
+    "es": "Vas subiendo. Cada vez que fallas una, esa es justo la que se te va a quedar.",
+    "en": "",
+    "from": 100
+  },
+  "aim_nuevo": {
+    "es": "En cuanto juegues un poco te cuento qué tal apuntas.",
+    "en": "",
+    "from": 100
+  },
+  "aim_note": {
+    "es": "Este número solo sube: lo que ya has acertado no se te quita nunca.",
+    "en": "",
+    "from": 100
   }
 }

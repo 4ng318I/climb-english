@@ -207,6 +207,23 @@ De arriba abajo:
   partir de cuatro días con palabras nuevas aparece además una gráfica.
 - **Mis medallas.** 36 en total; las que faltan se ven en gris con la pista de cómo lograrlas.
 
+### Lo bien que lo hace
+
+En **Mi progreso** ella ve **🎯 Tu puntería**: sus aciertos **de siempre** y su mejor racha.
+Dos decisiones deliberadas: el número grande es acumulado, así que **solo sube** y un día malo
+no puede bajarlo; y **nunca se le enseña un porcentaje**, sino una frase, calculada sobre los
+últimos 10 días para que una tarde torcida apenas la mueva. La frase más baja sigue siendo de
+ánimo.
+
+En **Mayores** tienes el mismo dato sin suavizar, en **📈 ¿Le viene bien el ritmo?**: el
+porcentaje real de los últimos días, el reparto de palabras por caja de repaso, cuántas han
+bajado de caja y cuáles se le resisten más. La regla para decidir: **por encima del 90 %
+sostenido el ritmo le viene corto**; entre el 75 y el 90 está donde el material le exige sin
+frustrarla; por debajo del 75 no conviene acelerar.
+
+Estos datos llevaban desde el principio guardándose (`ok`/`seen` por palabra, `rev` y `lapses`
+por día) y no se enseñaban en ninguna pantalla.
+
 ### El camino a A1
 
 Subir de etapa pide descubrir **todas las palabras y todas las frases** de sus bloques.

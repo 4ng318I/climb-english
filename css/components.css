@@ -360,3 +360,11 @@ i.ds { border-radius: 5px; background: var(--teal); }
 .reto .reto-barra i { display: block; height: 100%; border-radius: 999px;
   background: var(--violet); transition: width .3s ease; }
 .reto .prompt.big { font-size: 1.5rem; }
+
+/* La puntería de Ana. El número grande solo sube, así que mirarlo nunca puede doler. */
+.aim .aim-row { display: flex; gap: 14px; width: 100%; }
+.aim .aim-big { flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 2px; padding: 14px 8px; border-radius: var(--r); background: var(--soft); }
+.aim .aim-big b { font-size: 2rem; font-weight: 1000; line-height: 1; }
+.aim .aim-big span { font-size: .9rem; font-weight: 800; color: var(--ink2); text-align: center; }
+.aim .aim-say { font-weight: 900; font-size: 1.05rem; }

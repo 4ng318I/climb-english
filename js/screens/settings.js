@@ -5,11 +5,12 @@ import { content } from '../core/content.js';
 import { state, save, reset, status, backups, restoreBackup, APP, SCHEMA } from '../core/store.js';
 import { speak, canSpeak, micSupported, voiceInfo, accentName } from '../core/speech.js';
 import { exportProgress, readBackup, importProgress } from '../core/backup.js';
-import { learnedWords, englishLevel, currentStage, leftToday, DAILY, NEW_WORDS } from '../core/path.js';
+import { learnedWords, englishLevel, currentStage, leftToday, DAILY, NEW_WORDS, punteria, VENTANA } from '../core/path.js';
 import { howMany } from '../ui/nextstep.js';
 import { applyTheme } from '../core/theme.js';
 import { go } from '../core/nav.js';
 import { header } from '../ui/layout.js';
+import { domainBars } from '../ui/charts.js';
 import { bubble } from '../ui/feedback.js';
 import { cleanName } from './welcome.js';
 
@@ -18,6 +19,49 @@ import { cleanName } from './welcome.js';
 const PAREJAS = [['a', 'are', 'a'], ['am', 'arm', 'am'], ['it', 'eat', 'it']];
 
 const INSTALL = 'Android: Ajustes → Sistema → Idiomas → Síntesis de voz → Instalar datos de voz. Windows: Configuración → Hora e idioma → Voz → Agregar voces.';
+
+// Los datos que la app lleva guardando desde el principio y no enseñaba en ningún sitio.
+// Si acierta por encima del 90% sostenido, el ritmo le viene corto.
+function ritmoReport() {
+  const t = punteria();
+  const dias = state.days.slice(-VENTANA).filter(d => (d.rev?.[0] || 0) > 0);
+  if (!dias.length) {
+    return `<p class="note">Todavía no hay repasos suficientes para decir nada.
+      Los datos aparecen aquí solos en cuanto juegue unos días.</p>`;
+  }
+  const cajas = [0, 0, 0, 0, 0];
+  for (const r of Object.values(state.words)) cajas[Math.min(4, Math.max(0, (r.box || 1) - 1))]++;
+  const lapsos = state.days.slice(-VENTANA).reduce((a, d) => a + (d.lapses || 0), 0);
+  // Las que más se le resisten: vistas unas cuantas veces y con mal porcentaje.
+  const flojas = content.words
+    .map(w => ({ w, r: state.words[w.id] }))
+    .filter(x => x.r && x.r.seen >= 4 && x.r.ok / x.r.seen < 0.7)
+    .sort((a, b) => a.r.ok / a.r.seen - b.r.ok / b.r.seen)
+    .slice(0, 8);
+  const veredicto = t.pct >= 90
+    ? `<b>Acierta el ${t.pct}% en los últimos ${dias.length} días de juego.</b> Por encima del 90%
+       sostenido el ritmo le viene corto: se aburre antes de que el material le exija.`
+    : t.pct >= 75
+      ? `<b>Acierta el ${t.pct}%.</b> Es la banda en la que el material le exige sin frustrarla:
+         el ritmo está bien como está.`
+      : `<b>Acierta el ${t.pct}%.</b> Por debajo del 75% conviene no acelerar: cuesta que se
+         le queden, y subir el ritmo lo empeoraría.`;
+  return `
+    <p class="note">${veredicto}</p>
+    <div class="bars">
+      ${domainBars([
+        { emoji: '🎯', label: 'Aciertos de los últimos ' + VENTANA + ' días', value: t.recientes, total: t.intentos },
+        { emoji: '📚', label: 'Palabras descubiertas', value: learnedWords().length, total: content.words.length },
+      ], 'de')}
+    </div>
+    <p class="note">Reparto por cajas de repaso (1 = recién vista, 5 = dominada):
+      ${cajas.map((n, i) => `<b>${i + 1}:</b> ${n}`).join(' &nbsp; ')}.
+      Bajadas de caja en ${VENTANA} días: <b>${lapsos}</b>.</p>
+    ${flojas.length ? `<p class="note">Las que más se le resisten:
+      ${flojas.map(x => `<b>${esc(x.w.en)}</b> (${x.r.ok}/${x.r.seen})`).join(', ')}.</p>` : ''}
+    <p class="note">Estos números no se le enseñan a ella: en «Mi progreso» ve sus aciertos
+      totales, que solo suben, y una frase de ánimo. Nunca un porcentaje.</p>`;
+}
 
 // Qué voz se está usando y con qué acento. Las grafías están escritas para un acento concreto,
 // así que aquí se avisa si la voz real no es la que se ha pedido.
@@ -106,6 +150,11 @@ export default function settings(el) {
       <div class="panel">
         <h2>🌙 Aspecto</h2>
         <label class="switch"><input type="checkbox" id="dark"${s.dark ? ' checked' : ''}><span>Modo oscuro</span></label>
+      </div>
+
+      <div class="panel">
+        <h2>📈 ¿Le viene bien el ritmo?</h2>
+        ${ritmoReport()}
       </div>
 
       <div class="panel">

@@ -6,7 +6,7 @@ import { state, saveSoon } from '../core/store.js';
 import { T, t, tt } from '../core/i18n.js';
 import {
   learnedWords, learnedSentences, blockDone, blockProgress, currentBlock, currentStage,
-  stageProgress, stagesDone, songWordCount, retoRecuperable,
+  stageProgress, stagesDone, songWordCount, retoRecuperable, punteria,
 } from '../core/path.js';
 import { header } from '../ui/layout.js';
 import { areaChart, wireChart, domainBars, routeMap, wireGecko } from '../ui/charts.js';
@@ -50,6 +50,7 @@ export default function progress(el) {
   // De donde viene: lo ultimo que vio la alumna. Asi el avance del dia se ve MOVERSE.
   const geckoFrom = Number.isFinite(state.stats.geckoAt) ? state.stats.geckoAt : geckoTo;
   const crowned = stagesDone();
+  const tino = punteria();
   const stage = currentStage();
   const sp = stageProgress(stage);
 
@@ -87,6 +88,16 @@ export default function progress(el) {
       <div class="panel next">
         <h2>🎯 ${T('next_title')}</h2>
         ${nextStep()}
+      </div>
+
+      <div class="panel aim">
+        <h2>🎯 ${T('aim_title')}</h2>
+        <div class="aim-row">
+          <div class="aim-big"><b>${tino.aciertos}</b><span>${T('aim_hits')}</span></div>
+          <div class="aim-big"><b>🔥 ${state.stats.bestStreak}</b><span>${T('aim_streak')}</span></div>
+        </div>
+        <p class="aim-say">${T('aim_' + tino.banda)}</p>
+        <p class="note">${T('aim_note')}</p>
       </div>
 
       <div class="panel gym-panel">
