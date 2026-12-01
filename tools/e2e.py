@@ -842,6 +842,40 @@ def prueba_punteria(navegador, url):
     txt = ritmo[0] if ritmo else ""
     check("%" in txt, "con el porcentaje de verdad: %r" % plano(txt)[:90])
     check("caja" in txt.lower(), "y el reparto por cajas de repaso")
+    # El atasco de fichas: saltarse bloques con el reto adelanta el vocabulario y NO los
+    # trucos, que siguen a 1+2 al dia. Esto deja verlo sin tener la tablet delante.
+    casos = page.evaluate("""async () => {
+      const { state } = await import('./js/core/store.js');
+      const { content, blockWords } = await import('./js/core/content.js');
+      const { atascoFichas } = await import('./js/core/path.js');
+      const monta = (hastaVocab, fichasLeidasHasta) => {
+        state.words = {}; state.grammar = {};
+        for (let n = 1; n <= hastaVocab; n++) for (const w of blockWords(n))
+          state.words[w.id] = { box: 2, learned: '2026-11-01', due: '2026-12-20',
+                                last: '2026-11-25', ok: 3, seen: 3, said: 0, written: 0 };
+        for (const g of content.grammar.filter(g => g.block <= fichasLeidasHasta))
+          state.grammar[g.id] = { seen: '2026-11-25', plays: 1 };
+        return atascoFichas();
+      };
+      const r = { aldia: monta(3, 3), empieza: monta(5, 3), atasco: monta(7, 2) };
+      state.words = {}; state.grammar = {};
+      return r;
+    }""")
+    for k, v in casos.items():
+        print("      %-8s vocab bloque %d, fichas del %s -> distancia %d, pendientes %d"
+              % (k, v["vocab"], v["truco"] or v["regla"], v["distancia"], v["pendientes"]))
+    check(casos["aldia"]["distancia"] <= 1, "al dia: distancia %d" % casos["aldia"]["distancia"])
+    check(2 <= casos["empieza"]["distancia"] < 4,
+          "empezando a atascarse: distancia %d" % casos["empieza"]["distancia"])
+    check(casos["atasco"]["distancia"] >= 4,
+          "atasco real: distancia %d" % casos["atasco"]["distancia"])
+
+    page.goto(url + "#settings")
+    page.wait_for_selector(".settings", timeout=25000)
+    ritmo = [t for t in page.locator(".panel").all_inner_texts() if "viene bien el ritmo" in t.lower()]
+    check(ritmo and "fichas del" in ritmo[0], "Mayores dice en que bloque van las fichas")
+    check(ritmo and "Pendientes" in ritmo[0], "y cuantas quedan pendientes")
+
     check(not errs, "sin errores de JavaScript: %s" % errs[:2])
     ctx.close()
     print("")

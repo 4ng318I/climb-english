@@ -224,6 +224,11 @@ frustrarla; por debajo del 75 no conviene acelerar.
 Estos datos llevaban desde el principio guardándose (`ok`/`seen` por palabra, `rev` y `lapses`
 por día) y no se enseñaban en ninguna pantalla.
 
+El mismo panel dice **en qué bloque va el vocabulario y en cuál van las fichas**. Importa
+desde que existe el reto: saltarse un bloque adelanta las palabras pero **no** los trucos, que
+siguen a 1 regla y 2 trucos al día. Si la distancia llega a **4 bloques**, el atasco es real y
+toca subir ese cupo: los trucos son justo lo que no trae sabido de clase.
+
 ### El camino a A1
 
 Subir de etapa pide descubrir **todas las palabras y todas las frases** de sus bloques.

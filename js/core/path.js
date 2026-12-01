@@ -23,6 +23,33 @@ export const blockDone = b => {
   return ws.length > 0 && ws.every(w => state.words[w.id]);
 };
 
+// --- Las fichas: qué toca leer y cuánto se ha quedado atrás ---
+// La cola de fichas es estricta: solo se puede abrir LA PRIMERA no vista de cada clase,
+// y nada marca una ficha como vista salvo jugarla. Por eso saltarse un bloque con el
+// reto no pierde sus trucos: siguen en la cola donde estaban.
+//
+// Pero saltarse vocabulario tampoco los ACELERA: siguen a 1 regla y 2 trucos al día. Si
+// se salta varios bloques seguidos, puede acabar con vocabulario del 6 leyendo todavía
+// trucos del 2, y los trucos son justo lo que de verdad no sabe. Esta cuenta está para
+// poder verlo desde Mayores sin tener la tablet delante.
+export const claseFicha = g => (g.kind === 'truco' ? 'truco' : 'regla');
+export const siguienteFicha = k =>
+  content.grammar.find(g => claseFicha(g) === k && !state.grammar[g.id]);
+
+export function atascoFichas() {
+  const vocab = currentBlock().n;
+  const regla = siguienteFicha('regla');
+  const truco = siguienteFicha('truco');
+  const atras = Math.min(regla ? regla.block : Infinity, truco ? truco.block : Infinity);
+  return {
+    vocab,
+    regla: regla ? regla.block : null,
+    truco: truco ? truco.block : null,
+    distancia: Number.isFinite(atras) ? Math.max(0, vocab - atras) : 0,
+    pendientes: content.grammar.filter(g => !state.grammar[g.id] && g.block <= vocab).length,
+  };
+}
+
 // --- La puntería: lo bien que lo está haciendo ---
 // Los datos existen desde el principio y no se enseñaban en ninguna pantalla: por
 // palabra, `ok` y `seen`; por día, `rev: [intentos, aciertos]` y `lapses`.

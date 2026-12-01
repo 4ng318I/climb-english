@@ -5,7 +5,7 @@ import { content } from '../core/content.js';
 import { state, save, reset, status, backups, restoreBackup, APP, SCHEMA } from '../core/store.js';
 import { speak, canSpeak, micSupported, voiceInfo, accentName } from '../core/speech.js';
 import { exportProgress, readBackup, importProgress } from '../core/backup.js';
-import { learnedWords, englishLevel, currentStage, leftToday, DAILY, NEW_WORDS, punteria, VENTANA } from '../core/path.js';
+import { learnedWords, englishLevel, currentStage, leftToday, DAILY, NEW_WORDS, punteria, VENTANA, atascoFichas } from '../core/path.js';
 import { howMany } from '../ui/nextstep.js';
 import { applyTheme } from '../core/theme.js';
 import { go } from '../core/nav.js';
@@ -59,8 +59,28 @@ function ritmoReport() {
       Bajadas de caja en ${VENTANA} días: <b>${lapsos}</b>.</p>
     ${flojas.length ? `<p class="note">Las que más se le resisten:
       ${flojas.map(x => `<b>${esc(x.w.en)}</b> (${x.r.ok}/${x.r.seen})`).join(', ')}.</p>` : ''}
+    ${atascoReport()}
     <p class="note">Estos números no se le enseñan a ella: en «Mi progreso» ve sus aciertos
       totales, que solo suben, y una frase de ánimo. Nunca un porcentaje.</p>`;
+}
+
+// Cuánto se han quedado atrás los trucos respecto al vocabulario. Importa desde que
+// existe el reto: saltarse un bloque adelanta las palabras y no adelanta las fichas.
+function atascoReport() {
+  const a = atascoFichas();
+  const donde = a.truco || a.regla;
+  if (!donde) return `<p class="note">Ya ha leído todas las fichas. No hay atasco posible.</p>`;
+  const aviso = a.distancia >= 4
+    ? `<b>Atasco real.</b> Lleva ${a.distancia} bloques de vocabulario por delante de las
+       fichas. Los trucos son justo lo que no trae sabido de clase, así que aquí el límite
+       de 1 regla y 2 trucos al día se le ha quedado corto: toca subirlo.`
+    : a.distancia >= 2
+      ? `Las fichas empiezan a quedarse atrás (${a.distancia} bloques). Si llega a 4, hay
+         que subir el cupo diario de trucos.`
+      : `Las fichas van al día con el vocabulario. Sin atasco.`;
+  return `<p class="note">Va por el <b>bloque ${a.vocab}</b> de vocabulario y le toca leer
+    fichas del <b>bloque ${donde}</b>. Pendientes de los bloques que ya tiene:
+    <b>${a.pendientes}</b>. ${aviso}</p>`;
 }
 
 // Qué voz se está usando y con qué acento. Las grafías están escritas para un acento concreto,

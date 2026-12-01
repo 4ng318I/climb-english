@@ -12,7 +12,7 @@ import { content } from '../core/content.js';
 import { state, save, today } from '../core/store.js';
 import { T, t, tt } from '../core/i18n.js';
 import { speak } from '../core/speech.js';
-import { currentBlock, checkMedals } from '../core/path.js';
+import { currentBlock, checkMedals, claseFicha, siguienteFicha } from '../core/path.js';
 import { go } from '../core/nav.js';
 import { header, wordCard, howto } from '../ui/layout.js';
 import { bubble, cheer, chime, gentle, pop, confetti } from '../ui/feedback.js';
@@ -22,11 +22,11 @@ const tap = (root, sel) => new Promise(resolve => {
 });
 
 const AL_DIA = { regla: 1, truco: 2 };
-const clase = g => (g.kind === 'truco' ? 'truco' : 'regla');
 const hechosHoy = k => (k === 'truco' ? today().tricks || 0 : today().grammar || 0);
-
-// La siguiente sin ver de cada clase: solo esa se puede abrir.
-const siguiente = k => content.grammar.find(g => clase(g) === k && !state.grammar[g.id]);
+// La clase de ficha y la cola viven en path.js: Mayores enseña el atraso de la cola y
+// tiene que ser exactamente la misma que decide aquí qué se puede abrir.
+const clase = claseFicha;
+const siguiente = siguienteFicha;
 
 // Estado de cada ficha: vista, nueva (se puede abrir hoy), dormida (mañana) o por llegar.
 function status(rule) {
