@@ -17,10 +17,11 @@ import settings from './screens/settings.js';
 import welcome, { why } from './screens/welcome.js';
 import words from './screens/words.js';
 import gym from './screens/gym.js';
+import challenge from './screens/challenge.js';
 import { state } from './core/store.js';
 import { initUpdates } from './core/updates.js';
 
-const routes = { home, play, pron, write, grammar, song, progress, settings, welcome, words, why, gym };
+const routes = { home, play, pron, write, grammar, song, progress, settings, welcome, words, why, gym, challenge };
 
 function render() {
   stopSpeaking();

@@ -2,7 +2,7 @@
 import { $, esc, pick, dayKey, daysBetween } from '../core/util.js';
 import { state, save } from '../core/store.js';
 import { T, t, tt } from '../core/i18n.js';
-import { currentStage, learnedWords, leftToday } from '../core/path.js';
+import { currentStage, learnedWords, leftToday, retoDeHoy } from '../core/path.js';
 import { go } from '../core/nav.js';
 import { applyTheme } from '../core/theme.js';
 import { bubble } from '../ui/feedback.js';
@@ -33,12 +33,18 @@ export default function home(el) {
   const hayNuevo = nuevo.words > 0 || nuevo.sentences > 0;
   const stage = currentStage();
   const n = learnedWords().length;
+  const reto = retoDeHoy();
   el.innerHTML = `
     <header class="home-top">
       <div class="hello"><span class="mascot big">🦎</span><div class="speech">${T(hello, { name })}</div></div>
       <button class="round" id="dark" aria-label="Modo oscuro">${state.settings.dark ? '☀️' : '🌙'}</button>
     </header>
     <div class="alert" id="voice-alert" hidden></div>
+    ${reto ? `<button class="reto-offer" data-go="challenge" data-arg="${reto.n}">
+      <span class="ro-emoji">🎯</span>
+      <span class="ro-text"><b>${T('reto_offer', { block: tt(reto.title) })}</b>
+        <small>${esc(t('reto_offer_sub'))}</small></span>
+    </button>` : ''}
     <div class="big-row">
       <button class="play-big" data-go="play">
         <span class="pb-emoji">${hayNuevo ? '✨' : '🎮'}</span>

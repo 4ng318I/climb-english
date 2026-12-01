@@ -341,3 +341,22 @@ i.ds { border-radius: 5px; background: var(--teal); }
 .wrow .say { min-height: 44px; min-width: 56px; padding: 6px 10px; }
 .wrow .gr { color: var(--violet); font-weight: 700; }
 .wrow small { opacity: .75; flex: 1 1 100%; }
+
+/* El reto de saltarse un bloque que ya se sabe. Tiene que parecer una oportunidad, no
+   un examen: por eso va arriba del panel, en color de premio y con la diana delante. */
+.reto-offer { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+  padding: 14px 18px; min-height: 72px; border: none; border-radius: var(--r);
+  background: linear-gradient(100deg, var(--lime, #B7F36B), var(--sky, #7CD6F5));
+  color: #10203A; font-weight: 900; cursor: pointer; box-shadow: var(--sh); }
+.reto-offer:active { transform: scale(.985); }
+.reto-offer .ro-emoji { font-size: 2rem; }
+.reto-offer .ro-text { display: flex; flex-direction: column; gap: 2px; }
+.reto-offer .ro-text b { font-size: 1.15rem; }
+.reto-offer .ro-text small { font-weight: 800; opacity: .78; }
+
+/* Dentro del reto: la barra dice cuánto queda, sin decir cuántas lleva bien. */
+.reto .reto-barra { width: 100%; height: 10px; border-radius: 999px;
+  background: var(--line); overflow: hidden; margin-bottom: 18px; }
+.reto .reto-barra i { display: block; height: 100%; border-radius: 999px;
+  background: var(--violet); transition: width .3s ease; }
+.reto .prompt.big { font-size: 1.5rem; }

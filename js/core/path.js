@@ -23,6 +23,32 @@ export const blockDone = b => {
   return ws.length > 0 && ws.every(w => state.words[w.id]);
 };
 
+// --- El reto de saltarse un bloque que ya se sabe ---
+// Ana llega al camino sabiendo cosas de clase (los números, los colores) y tener que
+// aprenderlas de nuevo a 8 palabras al día la aburre. El reto le deja demostrarlo y
+// seguir. El camino, el mapa y las medallas siguen en pie: lo que cambia es que no
+// repite lo que ya sabe.
+export const APROBADO = 0.8;      // hay que acertar el 80% del bloque para saltárselo
+
+// Se ofrece una sola vez por bloque, al empezarlo (sin ninguna palabra descubierta) y
+// nunca como primera pantalla de su vida: si no ha jugado todavía, no se le ofrece nada.
+export function retoOfrecible(b) {
+  if (!b || state.retos[b.n]) return false;
+  if (!state.stats.sessions) return false;
+  const ws = blockWords(b.n);
+  return ws.length >= 3 && ws.every(w => !state.words[w.id]);
+}
+
+// El de ahora mismo, si lo hay.
+export const retoDeHoy = () => {
+  const b = currentBlock();
+  return retoOfrecible(b) ? b : null;
+};
+
+// Desde el agarre del mapa se puede volver a un reto que dijo "ahora no".
+export const retoRecuperable = b =>
+  !!b && state.retos[b.n]?.r === 'luego' && blockWords(b.n).every(w => !state.words[w.id]);
+
 // Primer bloque con palabras por descubrir (o el último si ya está todo).
 export function currentBlock() {
   return content.blocks.find(b => !blockDone(b)) || content.blocks[content.blocks.length - 1];

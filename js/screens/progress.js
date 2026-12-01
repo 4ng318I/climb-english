@@ -6,7 +6,7 @@ import { state, saveSoon } from '../core/store.js';
 import { T, t, tt } from '../core/i18n.js';
 import {
   learnedWords, learnedSentences, blockDone, blockProgress, currentBlock, currentStage,
-  stageProgress, stagesDone, songWordCount,
+  stageProgress, stagesDone, songWordCount, retoRecuperable,
 } from '../core/path.js';
 import { header } from '../ui/layout.js';
 import { areaChart, wireChart, domainBars, routeMap, wireGecko } from '../ui/charts.js';
@@ -107,6 +107,7 @@ export default function progress(el) {
         <h2>🗺️ ${T('map_title')}</h2>
         ${routeMap(holds, { from: geckoFrom, to: geckoTo })}
         <p class="caption" id="caption">${esc(holds.find(h => h.status === 'current')?.tip || '')}</p>
+        ${retoRecuperable(cur) ? `<button class="btn ghost" data-go="challenge" data-arg="${cur.n}">${esc(t('reto_map'))}</button>` : ''}
         <p class="note center">${T('map_hint')}</p>
         <div class="legend">${content.stages.map(s => `
           <span class="stage-chip st${s.n}${s.n <= crowned ? ' crowned' : ''}">${s.n <= crowned ? '👑' : esc(s.emoji)} ${esc(tt(s.name))}</span>`).join('')}</div>

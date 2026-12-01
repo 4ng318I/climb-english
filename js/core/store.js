@@ -42,6 +42,9 @@ const DIA = date => ({
   rev: [0, 0],       // repasos del día: [respondidos, acertados a la primera]
   lapses: 0,         // palabras que bajaron de caja
   free: 0,           // partidas del rocódromo
+  retoWords: 0,      // palabras que se saltó demostrando que ya las sabía. NO cuentan
+                     // para el cupo diario: el tope limita material NUEVO, y estas no
+                     // lo eran. Gastarle el cupo por acertar sería castigarla por saber.
 });
 
 const fresh = () => ({
@@ -54,6 +57,8 @@ const fresh = () => ({
   songs: {},      // id -> { unlocked, day }
   days: [],       // [ DIA(fecha) ]
   medals: {},     // id -> fecha. De aquí NUNCA se quita nada: ver checkMedals en path.js
+  retos: {},      // nº de bloque -> { r: 'pasado' | 'no' | 'luego', date }. El reto de
+                  // saltarse un bloque que ya se sabe. Solo se ofrece una vez por bloque.
   stats: STATS(),
   ui: { flipped: {}, stageSeen: 0, rot: 0, lastNew: '', blocksSeen: [] },
   lastVisit: null,

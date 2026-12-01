@@ -93,6 +93,9 @@ SEMBRAR = """() => {
 }"""
 
 
+# Los ids del bloque 1, para sembrarlo entero como aprendido.
+BLOQUE1 = ["w-hello", "w-i", "w-am", "w-you", "w-are", "w-good", "w-my", "w-name", "w-friend", "w-please", "w-thank-you", "w-yes", "w-no", "w-goodbye", "w-morning", "w-night"]
+
 SEMBRAR_PALABRAS = """(() => {
   // Progreso completo de una alumna que ya lleva unos dias: con esto se puede entrenar.
   const w = {}, ids = ['w-hello','w-i','w-am','w-you','w-are','w-goodbye','w-yes','w-no','w-please','w-name'];
@@ -589,6 +592,124 @@ def prueba_voz(navegador, url):
     print("")
 
 
+def prueba_reto(navegador, url):
+    """El reto de saltarse un bloque que ya se sabe."""
+    print("El reto del bloque")
+    # Bloque 1 entero aprendido: el reto que toca es el del bloque 2, sin empezar.
+    semilla = """(() => {
+      if (localStorage.getItem('climbenglish:progress')) return;
+      const w = {};
+      for (const id of %s) w[id] = { box: 3, learned: '2026-11-01', due: '2026-12-30',
+        last: '2026-11-02', ok: 5, seen: 5, said: 0, written: 0 };
+      localStorage.setItem('climbenglish:progress', JSON.stringify({
+        v: 2, created: '2026-11-01',
+        settings: { name: 'Alumna', dark: true, mic: false, voice: 'en-GB', rate: 0.85, forceVoice: false },
+        words: w, sentences: {}, grammar: {}, songs: {}, days: [], medals: {}, retos: {},
+        stats: { sessions: 6, silly: 0, said: 0, written: 0, reviews: 0, freeGames: 0,
+                 perfect: 0, streak: 0, bestStreak: 0, games: {}, geckoAt: 0 },
+        ui: { flipped: {}, stageSeen: 0, rot: 0, lastNew: 'words', blocksSeen: [] },
+        lastVisit: '2026-11-02', lastExport: null,
+      }));
+    })();""" % json.dumps(BLOQUE1)
+
+    def abre(acierta):
+        """Juega el reto del bloque 2 acertando (o no) y devuelve el progreso final."""
+        ctx = navegador.new_context()
+        ctx.add_init_script(semilla)
+        page = ctx.new_page()
+        errs = []
+        page.on("pageerror", lambda e: errs.append(str(e)))
+        page.goto(url)
+        page.wait_for_selector(".play-big", timeout=25000)
+        return ctx, page, errs
+
+    # 1. Se ofrece solo, en el panel.
+    ctx, page, errs = abre(True)
+    check(page.locator(".reto-offer").count() == 1, "el reto se ofrece solo en el panel")
+    titulo = page.evaluate("""async () => {
+      const { content } = await import('./js/core/content.js');
+      return content.blocks.find(b => b.n === 2).title.es;
+    }""")
+    check(titulo.lower() in page.locator(".reto-offer").inner_text().lower(),
+          "y la oferta nombra el bloque: %s" % titulo)
+
+    # 2. Acertando todo: las palabras pasan a sabidas y el bloque se corona.
+    page.click(".reto-offer")
+    page.wait_for_selector(".reto", timeout=25000)
+    check(page.locator("#vamos").count() == 1, "explica de qué va antes de empezar")
+    page.click("#vamos")
+    page.wait_for_selector(".options .opt", timeout=25000)
+    buenas = page.evaluate("""async () => {
+      const { content, blockWords } = await import('./js/core/content.js');
+      return Object.fromEntries(blockWords(2).map(w => [w.es, w.id]));
+    }""")
+    for _ in range(40):
+        if page.locator(".finish").count():
+            break
+        pista = page.locator(".prompt .pic-es").inner_text()
+        objetivo = buenas.get(pista)
+        try:
+            page.click(".options .opt[data-id='%s']" % objetivo, timeout=2500, force=True)
+        except Exception:
+            break
+        page.wait_for_timeout(180)
+    page.wait_for_selector(".finish", timeout=15000)
+    p = page.evaluate("() => JSON.parse(localStorage.getItem('climbenglish:progress'))")
+    b2 = page.evaluate("""async () => {
+      const { blockWords } = await import('./js/core/content.js');
+      return blockWords(2).map(w => w.id);
+    }""")
+    sabidas = [i for i in b2 if p["words"].get(i)]
+    check(len(sabidas) == len(b2), "acertando todas, el bloque entero pasa a sabido (%d de %d)"
+          % (len(sabidas), len(b2)))
+    cajas = {p["words"][i]["box"] for i in sabidas}
+    check(cajas == {1}, "y entran en la CAJA 1, no dominadas: %s" % cajas)
+    check(p["retos"].get("2", {}).get("r") == "pasado", "queda apuntado que lo paso")
+    check(not errs, "sin errores de JavaScript en el reto: %s" % errs[:2])
+    page.goto(url)
+    page.wait_for_selector(".play-big", timeout=25000)
+    ofrece = page.locator(".reto-offer")
+    check(not ofrece.count() or ofrece.get_attribute("data-arg") != "2",
+          "el reto del 2 no se vuelve a ofrecer (ahora ofrece: %s)"
+          % (ofrece.get_attribute("data-arg") if ofrece.count() else "ninguno"))
+    dia = page.evaluate("() => JSON.parse(localStorage.getItem('climbenglish:progress')).days.at(-1)")
+    check(dia.get("newWords", 0) == 0 and dia.get("retoWords", 0) == 16,
+          "las saltadas NO gastan el cupo diario: newWords=%s retoWords=%s"
+          % (dia.get("newWords"), dia.get("retoWords")))
+    nuevo_hoy = page.evaluate("""async () => {
+      const { leftToday } = await import('./js/core/path.js');
+      return leftToday().words;
+    }""")
+    check(nuevo_hoy > 0, "y le siguen quedando palabras nuevas hoy (%d)" % nuevo_hoy)
+    ctx.close()
+
+    # 3. Fallando: no se marca NADA y lo aprende como siempre.
+    ctx, page, errs = abre(False)
+    page.click(".reto-offer")
+    page.wait_for_selector(".reto", timeout=25000)
+    page.click("#vamos")
+    page.wait_for_selector(".options .opt", timeout=25000)
+    for _ in range(40):
+        if page.locator(".finish").count():
+            break
+        try:                       # siempre la primera opcion: fallara casi todas
+            page.locator(".options .opt").first.click(timeout=2500, force=True)
+        except Exception:
+            break
+        page.wait_for_timeout(180)
+    page.wait_for_selector(".finish", timeout=15000)
+    p = page.evaluate("() => JSON.parse(localStorage.getItem('climbenglish:progress'))")
+    sabidas = [i for i in b2 if p["words"].get(i)]
+    check(not sabidas, "por debajo del 80%% no se marca NINGUNA palabra (%d)" % len(sabidas))
+    check(p["retos"].get("2", {}).get("r") == "no", "queda apuntado el intento")
+    texto = page.locator(".finish").inner_text().lower()
+    feo = [x for x in ("suspend", "mal", "fallo", "fallaste", "error", "incorrect") if x in texto]
+    check(not feo, "y el final no se lee como un suspenso: %s" % (feo or texto[:50]))
+    check(not errs, "sin errores de JavaScript al no superarlo: %s" % errs[:2])
+    ctx.close()
+    print("")
+
+
 def prueba_migracion(navegador, url):
     """Actualiza una tablet con progreso del esquema 1 y comprueba que no se pierde nada."""
     print("Actualizacion de una tablet con progreso guardado (esquema 1 -> 2)")
@@ -664,7 +785,7 @@ def main():
         if solo:
             sueltas = {'tandas': prueba_tandas, 'gym': prueba_gym,
                        'lagartija': prueba_lagartija, 'migracion': prueba_migracion,
-                       'voz': prueba_voz}
+                       'voz': prueba_voz, 'reto': prueba_reto}
             if solo not in sueltas:
                 print('--solo admite: %s' % ', '.join(sorted(sueltas)))
                 return 2
@@ -792,6 +913,7 @@ def main():
         prueba_gym(navegador, url)
         prueba_lagartija(navegador, url)
         prueba_voz(navegador, url)
+        prueba_reto(navegador, url)
 
         print("Dias sin conexion y una semana sin abrir")
         Handler.publicaciones += 1      # se publica algo mientras la tablet esta apagada
