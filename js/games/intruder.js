@@ -1,5 +1,6 @@
 // Cazar al intruso: tres opciones, dos son intrusas disfrazadas y una es la de verdad.
 import { esc, shuffle, distinct } from '../core/util.js';
+import { tamanoJuego } from '../core/path.js';
 import { T } from '../core/i18n.js';
 import { speak } from '../core/speech.js';
 import { howto, pic, listenBtn } from '../ui/layout.js';
@@ -17,7 +18,7 @@ export default {
 
   async play(el, c) {
     const all = pool(c);
-    const targets = distinct(c.words, 4);
+    const targets = distinct(c.words, tamanoJuego(4, 7));
     const miss = new Set();
 
     for (let i = 0; i < targets.length; i++) {

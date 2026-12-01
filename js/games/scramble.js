@@ -1,5 +1,6 @@
 // Puzzle de palabras revueltas: ordenar las piezas para formar la frase.
 import { esc, shuffle, sample } from '../core/util.js';
+import { nivelJuego } from '../core/path.js';
 import { T } from '../core/i18n.js';
 import { speak } from '../core/speech.js';
 import { howto, listenBtn } from '../ui/layout.js';
@@ -16,7 +17,9 @@ export default {
   async play(el, c) {
     const all = usable(c);
     const first = all.find(s => s === c.newSentence);
-    const rounds = first ? [first, ...sample(all.filter(s => s !== first), 1)] : sample(all, 2);
+    const cuantas = nivelJuego() >= 2 ? 3 : 2;              // lento: solo un escalón
+    const rounds = first ? [first, ...sample(all.filter(s => s !== first), cuantas - 1)]
+      : sample(all, cuantas);
     const miss = new Set();
 
     for (const s of rounds) {

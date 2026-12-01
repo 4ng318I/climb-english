@@ -1,7 +1,7 @@
 // Memory de parejas: una carta en inglés y su pareja en español.
 import { $$, esc, shuffle, distinct, sleep } from '../core/util.js';
 import { speak } from '../core/speech.js';
-import { englishLevel } from '../core/path.js';
+import { englishLevel, tamanoJuego } from '../core/path.js';
 import { howto, pic } from '../ui/layout.js';
 import { cheer, chime, pop } from '../ui/feedback.js';
 
@@ -12,7 +12,7 @@ export default {
 
   play(el, c) {
     return new Promise(resolve => {
-      const items = distinct(c.words, englishLevel() >= 30 ? 6 : 4);
+      const items = distinct(c.words, tamanoJuego(englishLevel() >= 30 ? 6 : 4, 7));
       const byId = Object.fromEntries(items.map(w => [w.id, w]));
       const cards = shuffle(items.flatMap(w => [{ id: w.id, side: 'en' }, { id: w.id, side: 'es' }]));
       let open = [], busy = false, left = items.length;

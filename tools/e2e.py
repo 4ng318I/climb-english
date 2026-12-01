@@ -40,6 +40,11 @@ sys.stdout.reconfigure(encoding="utf-8")
 fallos = []
 
 
+def plano(t):
+    """Un texto de varias lineas en una sola, para los mensajes."""
+    return " ".join(str(t).split())
+
+
 def check(cond, msg):
     print(("  OK    " if cond else "  FALLO ") + msg, flush=True)
     if not cond:
@@ -710,6 +715,78 @@ def prueba_reto(navegador, url):
     print("")
 
 
+def prueba_juegos(navegador, url):
+    """Los juegos crecen con lo que sabe, SIN que la sesion se alargue."""
+    print("Los juegos crecen")
+    ctx = navegador.new_context()
+    ctx.add_init_script(SEMBRAR_PALABRAS)      # hace falta un nombre, o sale la bienvenida
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    page.goto(url)
+    page.wait_for_selector(".play-big", timeout=25000)
+
+    # Se mide el tamaño real de la sesion a cada nivel de vocabulario, montando el
+    # progreso EN MEMORIA (sin guardar): interesa el calculo, no el almacen.
+    medida = page.evaluate("""async (tallas) => {
+      const path = await import('./js/core/path.js');
+      const ses = await import('./js/core/session.js');
+      const { state } = await import('./js/core/store.js');
+      const { content } = await import('./js/core/content.js');
+      const out = [];
+      for (const n of tallas) {
+        state.words = {};
+        for (const w of content.words.slice(0, n))
+          state.words[w.id] = { box: 1, learned: '2026-01-01', due: '2026-01-01',
+                                last: '2026-01-01', ok: 1, seen: 1, said: 0, written: 0 };
+        const plan = ses.makePlan();
+        const nivel = path.nivelJuego();
+        // Lo que pide cada juego: misma cuenta que usan ellos por dentro.
+        const piden = {
+          match: path.tamanoJuego(4, 7),
+          intruso: path.tamanoJuego(4, 7),
+          memory: path.tamanoJuego(path.englishLevel() >= 30 ? 6 : 4, 7),
+          golpes: 3 + Math.floor(nivel / 2),
+        };
+        const partidas = ses.juegosPorSesion();
+        const medio = (piden.match + piden.intruso + piden.memory + piden.golpes) / 4;
+        out.push({ n, nivel, partidas, pozo: plan.words.length, piden,
+                   nuevas: plan.newWords.length, frase: !!plan.newSentence,
+                   mayor: Math.max(...Object.values(piden)),
+                   trabajo: Math.round(partidas * medio) });
+      }
+      state.words = {};
+      return out;
+    }""", [10, 50, 100, 200])
+
+    for m in medida:
+        print("      %3d palabras -> nivel %d | %d partidas | pozo %d | el mayor pide %d | trabajo %d"
+              % (m["n"], m["nivel"], m["partidas"], m["pozo"], m["mayor"], m["trabajo"]))
+
+    niveles = [m["nivel"] for m in medida]
+    check(niveles == sorted(niveles) and niveles[0] < niveles[-1],
+          "el nivel sube con lo que sabe: %s" % niveles)
+    crecen = [m["piden"]["match"] for m in medida]
+    check(crecen[-1] > crecen[0], "emparejar deja de ser siempre 4 parejas: %s" % crecen)
+
+    # EL EFECTO CRUZADO 1: un juego que pide mas palabras de las que trae la sesion se
+    # queda corto igual, y el crecimiento seria mentira.
+    cortos = [m for m in medida if m["pozo"] < m["mayor"]]
+    check(not cortos, "la sesion trae bastantes palabras para el juego mas grande: %s"
+          % [(m["n"], m["pozo"], m["mayor"]) for m in cortos])
+
+    # EL EFECTO CRUZADO 2: juegos mas grandes Y las mismas partidas alargarian la sesion.
+    trabajos = [m["trabajo"] for m in medida]
+    check(max(trabajos) <= min(trabajos) * 1.35,
+          "la sesion no se dispara al crecer los juegos: %s" % trabajos)
+    sin_nuevas = [m["n"] for m in medida if not m["nuevas"] and not m["frase"]]
+    check(not sin_nuevas,
+          "a ningun nivel se queda la sesion sin material nuevo: %s" % (sin_nuevas or "ninguno"))
+    check(not errs, "sin errores de JavaScript: %s" % errs[:2])
+    ctx.close()
+    print("")
+
+
 def prueba_migracion(navegador, url):
     """Actualiza una tablet con progreso del esquema 1 y comprueba que no se pierde nada."""
     print("Actualizacion de una tablet con progreso guardado (esquema 1 -> 2)")
@@ -785,7 +862,7 @@ def main():
         if solo:
             sueltas = {'tandas': prueba_tandas, 'gym': prueba_gym,
                        'lagartija': prueba_lagartija, 'migracion': prueba_migracion,
-                       'voz': prueba_voz, 'reto': prueba_reto}
+                       'voz': prueba_voz, 'reto': prueba_reto, 'juegos': prueba_juegos}
             if solo not in sueltas:
                 print('--solo admite: %s' % ', '.join(sorted(sueltas)))
                 return 2
@@ -914,6 +991,7 @@ def main():
         prueba_lagartija(navegador, url)
         prueba_voz(navegador, url)
         prueba_reto(navegador, url)
+        prueba_juegos(navegador, url)
 
         print("Dias sin conexion y una semana sin abrir")
         Handler.publicaciones += 1      # se publica algo mientras la tablet esta apagada

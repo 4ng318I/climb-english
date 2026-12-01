@@ -590,9 +590,14 @@ Detalles que conviene saber si vuelves a tocarlo:
 - **Repaso espaciado:** cada palabra vive en una caja de 1 a 5 y vuelve a los 1, 2, 4, 8 o 16
   días, siempre dentro de un juego. Un fallo baja una caja, y eso no se muestra en ningún sitio.
 - **Las partidas no se alargan con el tiempo.** Cada minijuego tiene un tamaño fijo: emparejar
-  4 parejas, intruso 4 rondas, frase revuelta 2 frases, golpecitos 3 palabras, frases tontas
-  hasta 3, y memory 4 parejas (6 a partir de la etapa 4). Una sesión ve como mucho 8 palabras,
-  tenga ella 10 o 330. Lo único que crece es al principio, mientras no hay material suficiente
+  **los juegos crecen con lo que sabe**, en cuatro escalones (35, 80 y 150 palabras):
+  emparejar va de 4 a 7 parejas, el intruso de 4 a 7 rondas, memory de 4 a 7 (son el doble de
+  cartas, así que sube más despacio), los golpecitos de 3 a 4 y la frase revuelta de 2 a 3.
+  **Y al crecer los juegos bajan las partidas por sesión**, de 4 a 3: se cambia repetición por
+  profundidad para que la sesión siga durando de 5 a 10 minutos. Sin eso, juegos más grandes
+  *y* las mismas cuatro partidas la alargarían casi la mitad. El repaso por sesión crece a la
+  vez, porque si emparejar quiere 7 parejas y la sesión solo trae 6 palabras, el juego se
+  queda corto igual: ese era el cuello de botella de verdad. Lo único que crece es al principio, mientras no hay material suficiente
   para llenar esos tamaños.
 - **Los emojis** se ven con el diseño de cada aparato; alguno muy reciente puede no existir en
   una tablet antigua. Si ves un cuadrado vacío, cambia ese emoji en el JSON.

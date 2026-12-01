@@ -1,5 +1,6 @@
 // Emparejar palabra y dibujo.
 import { $$, esc, shuffle, distinct } from '../core/util.js';
+import { tamanoJuego } from '../core/path.js';
 import { T } from '../core/i18n.js';
 import { speak } from '../core/speech.js';
 import { howto, pic } from '../ui/layout.js';
@@ -12,7 +13,7 @@ export default {
 
   play(el, c) {
     return new Promise(resolve => {
-      const items = distinct(c.words, 4);
+      const items = distinct(c.words, tamanoJuego(4, 7));
       const porId = new Map(items.map(w => [w.id, w]));
       const miss = new Set();
       let sel = null, left = items.length;

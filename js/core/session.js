@@ -3,7 +3,7 @@
 import { content } from './content.js';
 import { state, today, save } from './store.js';
 import { introduce, result, dueIds } from './srs.js';
-import { learnedWords, learnedSentences, nextWords, nextSentence, newToday, leftToday, NEW_WORDS } from './path.js';
+import { learnedWords, learnedSentences, nextWords, nextSentence, newToday, leftToday, NEW_WORDS, nivelJuego } from './path.js';
 import { shuffle } from './util.js';
 import match from '../games/match.js';
 import intruder from '../games/intruder.js';
@@ -14,8 +14,15 @@ import silly from '../games/silly.js';
 
 export const GAMES = [match, intruder, scramble, taps, memory, silly];
 
-const REVIEW = 5;           // palabras de repaso por sesión
-const GAMES_PER_SESSION = 4;
+// El repaso crece con los juegos: si emparejar quiere 7 parejas y la sesión solo trae
+// 6 palabras, el juego se queda corto igual. El cuello de botella era este.
+export const REVIEW = () => 5 + nivelJuego() * 2;
+const SUELO = () => 6 + nivelJuego() * 2;      // palabras mínimas en la sesión
+
+// Y al crecer los juegos, bajan las partidas por sesión: se cambia repetición por
+// profundidad para que la sesión siga durando de 5 a 10 minutos. Sin esto, juegos más
+// grandes Y las mismas cuatro partidas alargarían la sesión casi a la mitad más.
+export const juegosPorSesion = () => (nivelJuego() >= 2 ? 3 : 4);
 
 export function makePlan() {
   // Cada sesión trae 3 palabras nuevas O 1 frase nueva, alternando. Las palabras y las
@@ -30,14 +37,14 @@ export function makePlan() {
 
   // Repaso: primero lo que toca hoy; si falta, lo que la alumna tiene menos visto.
   const fresh = new Set(newWords.map(w => w.id));
-  const review = dueIds(state.words, REVIEW).map(id => content.wordById.get(id)).filter(Boolean);
+  const review = dueIds(state.words, REVIEW()).map(id => content.wordById.get(id)).filter(Boolean);
   if (newSentence) {
     for (const id of newSentence.words) {
       const w = content.wordById.get(id);
-      if (w && !review.includes(w) && review.length < REVIEW + 2) review.push(w);
+      if (w && !review.includes(w) && review.length < REVIEW() + 2) review.push(w);
     }
   }
-  const need = Math.max(0, 6 - newWords.length - review.length);
+  const need = Math.max(0, SUELO() - newWords.length - review.length);
   if (need) {
     const rest = shuffle(learnedWords().filter(w => !review.includes(w)))
       .sort((a, b) => state.words[a.id].box - state.words[b.id].box);
@@ -59,7 +66,7 @@ export function pickGames(ctx) {
   if (!ok.length) return [];
   const start = state.ui.rot % ok.length;
   const order = [...ok.slice(start), ...ok.slice(0, start)];
-  const chosen = order.slice(0, GAMES_PER_SESSION);
+  const chosen = order.slice(0, juegosPorSesion());
   if (ctx.newSentence && scramble.can(ctx) && !chosen.includes(scramble)) chosen[0] = scramble;
   state.ui.rot = (state.ui.rot + chosen.length) % 60;
   return chosen;
@@ -116,8 +123,9 @@ export function playedGame(id) {
 // entrenar de verdad sirve: alimenta las mismas cajas del repaso espaciado.
 export function makeFreePlan() {
   const learned = learnedWords();
-  const due = dueIds(state.words, 4).map(id => content.wordById.get(id)).filter(Boolean);
-  const resto = shuffle(learned.filter(w => !due.includes(w))).slice(0, Math.max(0, 8 - due.length));
+  const due = dueIds(state.words, 4 + nivelJuego()).map(id => content.wordById.get(id)).filter(Boolean);
+  const resto = shuffle(learned.filter(w => !due.includes(w)))
+    .slice(0, Math.max(0, SUELO() + 2 - due.length));
   return {
     newWords: [], newSentence: null, fresh: new Set(),
     words: shuffle([...due, ...resto]),

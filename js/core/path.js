@@ -23,6 +23,23 @@ export const blockDone = b => {
   return ws.length > 0 && ws.every(w => state.words[w.id]);
 };
 
+// --- Cuánto crecen los juegos ---
+// Hasta ahora emparejar eran 4 parejas supiera 40 palabras o 300: la dificultad era
+// plana desde el primer día, y eso cansa antes que la repetición. El tamaño sube con
+// lo que sabe, en cuatro escalones.
+//
+// Para que la sesión NO se alargue, al subir el tamaño baja el número de juegos por
+// sesión (ver juegosPorSesion en session.js). La idea es cambiar repetición por
+// profundidad: menos partidas y más gordas, no más de todo.
+export function nivelJuego() {
+  const n = learnedWords().length;
+  return n >= 150 ? 3 : n >= 80 ? 2 : n >= 35 ? 1 : 0;
+}
+
+// Tamaño de un juego: su base de siempre más lo que haya crecido, con su propio tope
+// porque no todos aguantan igual (memory son el doble de cartas; los golpecitos van lentos).
+export const tamanoJuego = (base, tope = 99) => Math.min(base + nivelJuego(), tope);
+
 // --- El reto de saltarse un bloque que ya se sabe ---
 // Ana llega al camino sabiendo cosas de clase (los números, los colores) y tener que
 // aprenderlas de nuevo a 8 palabras al día la aburre. El reto le deja demostrarlo y

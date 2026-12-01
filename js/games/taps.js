@@ -1,5 +1,6 @@
 // ¿Cuántos golpecitos? Sílabas y dónde suena más fuerte la palabra.
 import { $, esc, sample, sleep } from '../core/util.js';
+import { nivelJuego } from '../core/path.js';
 import { T } from '../core/i18n.js';
 import { speak } from '../core/speech.js';
 import { howto, listenBtn, slowBtn } from '../ui/layout.js';
@@ -15,8 +16,9 @@ export default {
 
   async play(el, c) {
     // Que haya al menos una palabra de varios golpecitos, si se puede.
-    const long = sample(c.words.filter(w => w.syllables > 1), 2);
-    const items = [...long, ...sample(c.words.filter(w => !long.includes(w)), 3 - long.length)];
+    const cuantas = 3 + Math.floor(nivelJuego() / 2);        // lento: crece a la mitad
+    const long = sample(c.words.filter(w => w.syllables > 1), Math.ceil(cuantas / 2));
+    const items = [...long, ...sample(c.words.filter(w => !long.includes(w)), cuantas - long.length)];
     const miss = new Set();
 
     for (const w of items) {
