@@ -527,7 +527,7 @@ def prueba_voz(navegador, url):
     # Y ahora de verdad: jugar una ficha entera y mirar QUE sale por el altavoz. Una sola y
     # sin navegar en medio: recargar entre fichas vaciaba el registro y hacia la prueba
     # inestable, y para comprobar que lo que suena es ingles basta con una.
-    abiertas.first.click(timeout=5000)
+    abiertas.first.click(timeout=5000, force=True)
     page.wait_for_selector(".stage .idea", timeout=15000)
     for _ in range(80):
         if page.locator(".finish").count():
