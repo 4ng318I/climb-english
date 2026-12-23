@@ -1,0 +1,37 @@
+{
+  "block": 25,
+  "words": [
+    {"id": "w-money", "en": "money", "es": "dinero", "pron": "máni", "pos": "nombre", "block": 25, "emoji": "💶", "syllables": 2, "stress": 1},
+    {"id": "w-buy", "en": "buy", "es": "comprar", "pron": "bái", "pos": "acción", "block": 25, "emoji": "🛒", "syllables": 1, "stress": 1},
+    {"id": "w-some", "en": "some", "es": "algo de / unos", "pron": "sam", "pos": "palabrita", "block": 25, "emoji": "🤏", "syllables": 1, "stress": 1},
+    {"id": "w-price", "en": "price", "es": "precio", "pron": "práis", "pos": "nombre", "block": 25, "emoji": "🏷️", "syllables": 1, "stress": 1},
+    {"id": "w-cheap", "en": "cheap", "es": "barato", "pron": "chip", "pos": "cualidad", "block": 25, "emoji": "🪙", "syllables": 1, "stress": 1},
+    {"id": "w-how-much", "en": "how much", "es": "cuánto", "pron": "jáu mach", "pos": "pregunta", "block": 25, "emoji": "❓", "syllables": 2, "stress": 1},
+    {"id": "w-expensive", "en": "expensive", "es": "caro", "pron": "icspénsiv", "pos": "cualidad", "block": 25, "emoji": "💎", "syllables": 3, "stress": 2},
+    {"id": "w-euro", "en": "euro", "es": "euro", "pron": "iúrou", "pos": "nombre", "block": 25, "emoji": "💰", "syllables": 2, "stress": 1},
+    {"id": "w-for", "en": "for", "es": "para", "pron": "fo", "pos": "palabrita", "block": 25, "emoji": "🎯", "syllables": 1, "stress": 1},
+    {"id": "w-any", "en": "any", "es": "algún / ninguno", "pron": "éni", "pos": "palabrita", "block": 25, "emoji": "🚫", "syllables": 2, "stress": 1},
+    {"id": "w-how-many", "en": "how many", "es": "cuántos", "pron": "jáu méni", "pos": "pregunta", "block": 25, "emoji": "🔢", "syllables": 3, "stress": 1},
+    {"id": "w-a-lot-of", "en": "a lot of", "es": "mucho / muchos", "pron": "a lot av", "pos": "palabrita", "block": 25, "emoji": "🧺", "syllables": 3, "stress": 2},
+    {"id": "w-many", "en": "many", "es": "muchos", "pron": "méni", "pos": "palabrita", "block": 25, "emoji": "📚", "syllables": 2, "stress": 1},
+    {"id": "w-much", "en": "much", "es": "mucho", "pron": "mach", "pos": "palabrita", "block": 25, "emoji": "🥛", "syllables": 1, "stress": 1},
+    {"id": "w-of", "en": "of", "es": "de", "pron": "av", "pos": "palabrita", "block": 25, "emoji": "🔗", "syllables": 1, "stress": 1},
+    {"id": "w-or", "en": "or", "es": "o", "pron": "o", "pos": "palabrita", "block": 25, "emoji": "🔀", "syllables": 1, "stress": 1},
+    {"id": "w-thirty", "en": "thirty", "es": "treinta", "pron": "zérti", "pos": "número", "block": 25, "emoji": "3️⃣", "syllables": 2, "stress": 1},
+    {"id": "w-hundred", "en": "hundred", "es": "cien", "pron": "jándred", "pos": "número", "block": 25, "emoji": "💯", "syllables": 2, "stress": 1}
+  ],
+  "sentences": [
+    {"id": "s-i-have-some-money", "en": "I have got some money.", "es": "Tengo algo de dinero.", "pron": "ái jav got sam máni", "block": 25, "emoji": "💶", "words": ["w-money", "w-some"]},
+    {"id": "s-i-buy-a-present", "en": "I buy a present.", "es": "Compro un regalo.", "pron": "ái bái a présent", "block": 25, "emoji": "🛒", "words": ["w-buy"]},
+    {"id": "s-the-price-is-cheap", "en": "The price is cheap!", "es": "¡El precio está barato!", "pron": "de práis is chip", "block": 25, "emoji": "🏷️", "words": ["w-price", "w-cheap"]},
+    {"id": "s-how-much-is-the-book", "en": "How much is the book?", "es": "¿Cuánto cuesta el libro?", "pron": "jáu mach is de buk", "block": 25, "emoji": "❓", "words": ["w-how-much"]},
+    {"id": "s-the-bike-is-expensive", "en": "That bike is expensive.", "es": "Esa bici es cara.", "pron": "dat báik is icspénsiv", "block": 25, "emoji": "💎", "words": ["w-expensive"]},
+    {"id": "s-it-is-one-euro", "en": "It is one euro.", "es": "Cuesta un euro.", "pron": "it is uán iúrou", "block": 25, "emoji": "💰", "words": ["w-euro"]},
+    {"id": "s-a-present-for-you", "en": "This present is for you!", "es": "¡Este regalo es para ti!", "pron": "dis présent is fo iú", "block": 25, "emoji": "🎯", "words": ["w-for"], "extra": true},
+    {"id": "s-have-you-got-any-money", "en": "Have you got any money?", "es": "¿Tienes algo de dinero?", "pron": "jav iú got éni máni", "block": 25, "emoji": "🚫", "words": ["w-any"], "extra": true},
+    {"id": "s-how-many-books", "en": "How many books have you got?", "es": "¿Cuántos libros tienes?", "pron": "jáu méni buks jav iú got", "block": 25, "emoji": "🔢", "words": ["w-how-many"], "extra": true},
+    {"id": "s-a-lot-of-people", "en": "I see a lot of people.", "es": "Veo mucha gente.", "pron": "ái si a lot av pípel", "block": 25, "emoji": "🧺", "words": ["w-a-lot-of"], "extra": true},
+    {"id": "s-tea-or-milk", "en": "Water or milk?", "es": "¿Agua o leche?", "pron": "uóte o milk", "block": 25, "emoji": "🔀", "words": ["w-or"], "extra": true},
+    {"id": "s-thirty-and-hundred", "en": "Thirty and one hundred.", "es": "Treinta y cien.", "pron": "zérti and uán jándred", "block": 25, "emoji": "💯", "words": ["w-thirty", "w-hundred"], "extra": true}
+  ]
+}

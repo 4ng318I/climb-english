@@ -322,6 +322,16 @@
         "es": "Mi familia y mis cosas",
         "en": "My family and my things"
       }
+    },
+    {
+      "n": 25,
+      "file": "25-shopping.json",
+      "stage": 8,
+      "emoji": "🛍️",
+      "title": {
+        "es": "De compras",
+        "en": "Shopping"
+      }
     }
   ]
 }

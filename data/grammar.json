@@ -4648,5 +4648,206 @@
         "say": "There are people."
       }
     ]
+  },
+  {
+    "id": "g-some-any",
+    "block": 25,
+    "emoji": "🤏",
+    "kind": "regla",
+    "title": {
+      "es": "Some para decir, any para preguntar",
+      "en": "Some and any"
+    },
+    "idea": "Las dos quieren decir «algo de» o «unos». La diferencia es dónde van: «some» cuando lo cuentas, y «any» cuando preguntas o cuando dices que no hay. I have got some money. Have you got any money? I don't have any money. En español no hacemos esa diferencia, y por eso se cuela mucho.",
+    "scenes": [
+      {
+        "emoji": "💶",
+        "en": "I have got some money.",
+        "es": "Tengo algo de dinero.",
+        "pron": "ái jav got sam máni"
+      },
+      {
+        "emoji": "🚫",
+        "en": "Have you got any money?",
+        "es": "¿Tienes algo de dinero?",
+        "pron": "jav iú got éni máni"
+      }
+    ],
+    "play": [
+      {
+        "en": "Have you got ___ money?",
+        "answer": "any",
+        "options": [
+          "any",
+          "some",
+          "much"
+        ],
+        "es": "¿Tienes algo de dinero?"
+      },
+      {
+        "en": "I have got ___ money.",
+        "answer": "some",
+        "options": [
+          "some",
+          "any",
+          "many"
+        ],
+        "es": "Tengo algo de dinero."
+      }
+    ]
+  },
+  {
+    "id": "g-much-many",
+    "block": 25,
+    "emoji": "🔢",
+    "kind": "regla",
+    "title": {
+      "es": "Lo que se cuenta y lo que no",
+      "en": "How much and how many"
+    },
+    "idea": "Si puedes contarlo de uno en uno —libros, euros, perros— va «how many». Si no puedes —dinero, agua, leche— va «how much». Lo mismo con «many» y «much». Y hay un comodín que vale para los dos: «a lot of». Si dudas, usa ese.",
+    "scenes": [
+      {
+        "emoji": "🔢",
+        "en": "How many books have you got?",
+        "es": "¿Cuántos libros tienes?",
+        "pron": "jáu méni buks jav iú got"
+      },
+      {
+        "emoji": "❓",
+        "en": "How much is the book?",
+        "es": "¿Cuánto cuesta el libro?",
+        "pron": "jáu mach is de buk"
+      }
+    ],
+    "play": [
+      {
+        "en": "How ___ books have you got?",
+        "answer": "many",
+        "options": [
+          "many",
+          "much"
+        ],
+        "es": "¿Cuántos libros tienes?"
+      },
+      {
+        "q": "Si no sabes si se cuenta o no, ¿qué usas?",
+        "answer": "a lot of",
+        "options": [
+          "a lot of",
+          "many",
+          "much"
+        ],
+        "say": "a lot of"
+      }
+    ]
+  },
+  {
+    "id": "t-cheap-expensive",
+    "block": 25,
+    "emoji": "🪙",
+    "kind": "truco",
+    "title": {
+      "es": "Barato y caro",
+      "en": "Cheap and expensive"
+    },
+    "idea": "«cheap» es cortita y barata de decir: un solo golpecito. «expensive» es larga y cara: tres golpecitos, con la fuerza en el de en medio, ics-PÉN-siv. La palabra se parece a lo que significa, y así es más fácil que se quede.",
+    "scenes": [
+      {
+        "emoji": "🪙",
+        "en": "cheap",
+        "es": "barato",
+        "pron": "chip"
+      },
+      {
+        "emoji": "💎",
+        "en": "expensive",
+        "es": "caro",
+        "pron": "icspénsiv"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Dónde suena más fuerte «expensive»?",
+        "answer": "En medio: ics-PÉN-siv",
+        "options": [
+          "En medio: ics-PÉN-siv",
+          "Al principio: ÍCS-pensiv"
+        ],
+        "say": "expensive"
+      }
+    ]
+  },
+  {
+    "id": "t-thirty-hundred",
+    "block": 25,
+    "emoji": "💯",
+    "kind": "truco",
+    "title": {
+      "es": "Treinta empieza como tres",
+      "en": "Thirty starts like three"
+    },
+    "idea": "«thirty» empieza con la misma th de «three», con la lengua entre los dientes, y lleva esa vocal de «bird» que escribo «er»: zér-ti. Y «hundred» es cien, pero casi siempre va con «one» delante: one hundred.",
+    "scenes": [
+      {
+        "emoji": "3️⃣",
+        "en": "thirty",
+        "es": "treinta",
+        "pron": "zérti"
+      },
+      {
+        "emoji": "💯",
+        "en": "one hundred",
+        "es": "cien",
+        "pron": "uán jándred"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cómo empieza «thirty»?",
+        "answer": "Con la lengua entre los dientes",
+        "options": [
+          "Con la lengua entre los dientes",
+          "Con una t normal"
+        ],
+        "say": "thirty"
+      }
+    ]
+  },
+  {
+    "id": "t-of-floja",
+    "block": 25,
+    "emoji": "🔗",
+    "kind": "truco",
+    "title": {
+      "es": "La f de of suena a v",
+      "en": "The f in of"
+    },
+    "idea": "«of» quiere decir «de» y se escribe con f, pero no suena f: suena como la v inglesa, con los dientes en el labio. Por eso la escribo «av». Es la única palabra del inglés donde la f hace eso, así que no te lía más veces.",
+    "scenes": [
+      {
+        "emoji": "🔗",
+        "en": "of",
+        "es": "de",
+        "pron": "av"
+      },
+      {
+        "emoji": "🧺",
+        "en": "a lot of people",
+        "es": "mucha gente",
+        "pron": "a lot av pípel"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cómo suena la f de «of»?",
+        "answer": "Como una v",
+        "options": [
+          "Como una v",
+          "Como una f normal"
+        ],
+        "say": "of"
+      }
+    ]
   }
 ]
