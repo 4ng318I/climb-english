@@ -70,6 +70,16 @@
       "emoji": "🏔️",
       "english": 70,
       "sentencesPerDay": 3
+    },
+    {
+      "n": 8,
+      "name": {
+        "es": "Más allá de la cima",
+        "en": "Beyond the summit"
+      },
+      "emoji": "🚀",
+      "english": 70,
+      "sentencesPerDay": 3
     }
   ],
   "blocks": [
@@ -272,6 +282,16 @@
         "en": "My world"
       },
       "emoji": "🌍"
+    },
+    {
+      "n": 21,
+      "file": "21-please-thanks.json",
+      "stage": 8,
+      "emoji": "🙏",
+      "title": {
+        "es": "Por favor y gracias",
+        "en": "Please and thank you"
+      }
     }
   ]
 }

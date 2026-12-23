@@ -1,0 +1,33 @@
+{
+  "block": 21,
+  "words": [
+    {"id": "w-thanks", "en": "thanks", "es": "gracias", "pron": "zanks", "pos": "saludo", "block": 21, "emoji": "🙏", "syllables": 1, "stress": 1},
+    {"id": "w-sorry", "en": "sorry", "es": "perdón / lo siento", "pron": "sóri", "pos": "saludo", "block": 21, "emoji": "😔", "syllables": 2, "stress": 1},
+    {"id": "w-bye", "en": "bye", "es": "adiós", "pron": "bái", "pos": "saludo", "block": 21, "emoji": "👋", "syllables": 1, "stress": 1},
+    {"id": "w-of-course", "en": "of course", "es": "claro / por supuesto", "pron": "av cos", "pos": "palabrita", "block": 21, "emoji": "👌", "syllables": 2, "stress": 2},
+    {"id": "w-party", "en": "party", "es": "fiesta", "pron": "páti", "pos": "nombre", "block": 21, "emoji": "🎉", "syllables": 2, "stress": 1},
+    {"id": "w-good-luck", "en": "good luck", "es": "buena suerte", "pron": "gud lak", "pos": "saludo", "block": 21, "emoji": "🍀", "syllables": 2, "stress": 2},
+    {"id": "w-congratulations", "en": "congratulations", "es": "enhorabuena", "pron": "congrachuléishens", "pos": "saludo", "block": 21, "emoji": "🎊", "syllables": 5, "stress": 4},
+    {"id": "w-welcome", "en": "welcome", "es": "bienvenida", "pron": "uélcam", "pos": "saludo", "block": 21, "emoji": "🤗", "syllables": 2, "stress": 1},
+    {"id": "w-youre-welcome", "en": "you're welcome", "es": "de nada", "pron": "ió uélcam", "pos": "saludo", "block": 21, "emoji": "😊", "syllables": 3, "stress": 2},
+    {"id": "w-excuse-me", "en": "excuse me", "es": "perdona / oye", "pron": "icskiús mi", "pos": "saludo", "block": 21, "emoji": "🙋", "syllables": 3, "stress": 2},
+    {"id": "w-present", "en": "present", "es": "regalo", "pron": "présent", "pos": "nombre", "block": 21, "emoji": "🎁", "syllables": 2, "stress": 1},
+    {"id": "w-holiday", "en": "holiday", "es": "vacaciones", "pron": "jólidei", "pos": "nombre", "block": 21, "emoji": "🧳", "syllables": 3, "stress": 1},
+    {"id": "w-bad", "en": "bad", "es": "malo", "pron": "bad", "pos": "cualidad", "block": 21, "emoji": "👎", "syllables": 1, "stress": 1},
+    {"id": "w-thirsty", "en": "thirsty", "es": "sediento", "pron": "zérsti", "pos": "cualidad", "block": 21, "emoji": "🥤", "syllables": 2, "stress": 1}
+  ],
+  "sentences": [
+    {"id": "s-thanks-you-are-nice", "en": "Thanks! You are very nice.", "es": "¡Gracias! Eres muy simpática.", "pron": "zanks! iú a véri náis", "block": 21, "emoji": "🙏", "words": ["w-thanks"]},
+    {"id": "s-sorry-i-am-late", "en": "Sorry, I am late.", "es": "Perdón, llego tarde.", "pron": "sóri, ái am léit", "block": 21, "emoji": "😔", "words": ["w-sorry"]},
+    {"id": "s-bye-see-you-tomorrow", "en": "Bye! See you tomorrow.", "es": "¡Adiós! Hasta mañana.", "pron": "bái! si iú tumórou", "block": 21, "emoji": "👋", "words": ["w-bye"]},
+    {"id": "s-of-course-i-can-help", "en": "Of course I can help you!", "es": "¡Claro que te puedo ayudar!", "pron": "av cos ái can jelp iú", "block": 21, "emoji": "👌", "words": ["w-of-course"]},
+    {"id": "s-good-luck-party", "en": "Good luck in the party!", "es": "¡Buena suerte en la fiesta!", "pron": "gud lak in de páti", "block": 21, "emoji": "🍀", "words": ["w-good-luck", "w-party"]},
+    {"id": "s-congratulations-birthday", "en": "Congratulations! It is your birthday.", "es": "¡Enhorabuena! Es tu cumpleaños.", "pron": "congrachuléishens! it is ió bérzdei", "block": 21, "emoji": "🎊", "words": ["w-congratulations"]},
+    {"id": "s-excuse-me-where-shop", "en": "Excuse me, where is the shop?", "es": "Perdona, ¿dónde está la tienda?", "pron": "icskiús mi, uéa is de shop", "block": 21, "emoji": "🙋", "words": ["w-excuse-me"], "extra": true},
+    {"id": "s-thanks-youre-welcome", "en": "Thanks! You're welcome!", "es": "¡Gracias! ¡De nada!", "pron": "zanks! ió uélcam", "block": 21, "emoji": "😊", "words": ["w-thanks", "w-youre-welcome"], "extra": true},
+    {"id": "s-welcome-to-my-house", "en": "Welcome to my house!", "es": "¡Bienvenida a mi casa!", "pron": "uélcam tu mái jáus", "block": 21, "emoji": "🤗", "words": ["w-welcome"], "extra": true},
+    {"id": "s-this-is-my-present", "en": "This is my present.", "es": "Este es mi regalo.", "pron": "dis is mái présent", "block": 21, "emoji": "🎁", "words": ["w-present"], "extra": true},
+    {"id": "s-i-am-thirsty-water", "en": "I am thirsty. Water, please!", "es": "Tengo sed. ¡Agua, por favor!", "pron": "ái am zérsti. uóte, plis", "block": 21, "emoji": "🥤", "words": ["w-thirsty"], "extra": true},
+    {"id": "s-weather-bad-holiday", "en": "The weather is bad on my holiday.", "es": "Hace mal tiempo en mis vacaciones.", "pron": "de uéde is bad on mái jólidei", "block": 21, "emoji": "👎", "words": ["w-bad", "w-holiday"], "extra": true}
+  ]
+}

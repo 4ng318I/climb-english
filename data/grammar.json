@@ -3973,5 +3973,169 @@
         "say": "Climbing is fun!"
       }
     ]
+  },
+  {
+    "id": "g-cortesia",
+    "block": 21,
+    "emoji": "🙏",
+    "kind": "regla",
+    "title": {
+      "es": "Las palabras que abren puertas",
+      "en": "The polite words"
+    },
+    "idea": "En inglés se dan las gracias y se pide por favor MUCHO más que en español: en una tienda, al pasar, al pedir cualquier cosa. «Please» para pedir, «thanks» o «thank you» para dar las gracias, y cuando a ti te dan las gracias se contesta «you're welcome», que es nuestro «de nada». Si las usas de más no queda raro; si las usas de menos, sí.",
+    "scenes": [
+      {
+        "emoji": "🥤",
+        "en": "Water, please!",
+        "es": "¡Agua, por favor!",
+        "pron": "uóte, plis"
+      },
+      {
+        "emoji": "🙏",
+        "en": "Thanks!",
+        "es": "¡Gracias!",
+        "pron": "zanks"
+      },
+      {
+        "emoji": "😊",
+        "en": "You're welcome!",
+        "es": "¡De nada!",
+        "pron": "ió uélcam"
+      }
+    ],
+    "play": [
+      {
+        "en": "Water, ___!",
+        "answer": "please",
+        "options": [
+          "please",
+          "thanks",
+          "sorry"
+        ],
+        "es": "¡Agua, por favor!"
+      },
+      {
+        "q": "Te dan las gracias. ¿Qué contestas?",
+        "answer": "You're welcome!",
+        "options": [
+          "You're welcome!",
+          "Thanks!"
+        ],
+        "say": "You're welcome!"
+      }
+    ]
+  },
+  {
+    "id": "t-sorry-excuse",
+    "block": 21,
+    "emoji": "🙋",
+    "kind": "truco",
+    "title": {
+      "es": "Sorry y excuse me no son lo mismo",
+      "en": "Sorry is not excuse me"
+    },
+    "idea": "Las dos se traducen por «perdón», pero se usan en momentos distintos. «Excuse me» va ANTES: para llamar a alguien, para preguntar algo o para pasar. «Sorry» va DESPUÉS: cuando ya has hecho algo mal o llegas tarde. Regla fácil: excuse me pide paso, sorry pide perdón.",
+    "scenes": [
+      {
+        "emoji": "🙋",
+        "en": "Excuse me, where is the shop?",
+        "es": "Perdona, ¿dónde está la tienda?",
+        "pron": "icskiús mi, uéa is de shop"
+      },
+      {
+        "emoji": "😔",
+        "en": "Sorry, I am late.",
+        "es": "Perdón, llego tarde.",
+        "pron": "sóri, ái am léit"
+      }
+    ],
+    "play": [
+      {
+        "q": "Quieres preguntar algo a alguien. Empiezas por…",
+        "answer": "Excuse me",
+        "options": [
+          "Excuse me",
+          "Sorry"
+        ],
+        "say": "Excuse me, where is the shop?"
+      },
+      {
+        "q": "Has llegado tarde. Dices…",
+        "answer": "Sorry",
+        "options": [
+          "Sorry",
+          "Excuse me"
+        ],
+        "say": "Sorry, I am late."
+      }
+    ]
+  },
+  {
+    "id": "t-thanks-largo",
+    "block": 21,
+    "emoji": "🤏",
+    "kind": "truco",
+    "title": {
+      "es": "Thanks es thank you en corto",
+      "en": "Thanks is the short one"
+    },
+    "idea": "«Thank you» son dos palabras y es lo normal. «Thanks» es la versión corta, para gente de confianza, y suena más suelta. Las dos valen. Y ojo con la th del principio: es la de «three», con la lengua entre los dientes, no una t.",
+    "scenes": [
+      {
+        "emoji": "🙏",
+        "en": "thanks",
+        "es": "gracias",
+        "pron": "zanks"
+      },
+      {
+        "emoji": "💐",
+        "en": "thank you",
+        "es": "gracias",
+        "pron": "zánkiu"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cómo empieza «thanks»?",
+        "answer": "Con la lengua entre los dientes",
+        "options": [
+          "Con la lengua entre los dientes",
+          "Con una t normal"
+        ],
+        "say": "thanks"
+      }
+    ]
+  },
+  {
+    "id": "t-congratulations-larga",
+    "block": 21,
+    "emoji": "🎊",
+    "kind": "truco",
+    "title": {
+      "es": "La palabra más larga hasta ahora",
+      "en": "The longest one yet"
+    },
+    "idea": "«Congratulations» tiene cinco golpecitos: con-gra-chu-LÉI-shens. La fuerza va en el cuarto, casi al final, que es raro en inglés. Y fíjate en la «tu» de en medio: no suena «tu», suena «chu». Pasa lo mismo en «picture» o «future».",
+    "scenes": [
+      {
+        "emoji": "🎊",
+        "en": "congratulations",
+        "es": "enhorabuena",
+        "pron": "congrachuléishens"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cuántos golpecitos tiene «congratulations»?",
+        "answer": "Cinco",
+        "options": [
+          "Tres",
+          "Cinco",
+          "Dos"
+        ],
+        "say": "congratulations"
+      }
+    ]
   }
 ]
