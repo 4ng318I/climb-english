@@ -4137,5 +4137,144 @@
         "say": "congratulations"
       }
     ]
+  },
+  {
+    "id": "t-meses-mayuscula",
+    "block": 22,
+    "emoji": "🔠",
+    "kind": "truco",
+    "title": {
+      "es": "Los meses, con mayúscula",
+      "en": "Months get capitals"
+    },
+    "idea": "January, May, September… todos los meses se escriben con mayúscula, estén donde estén en la frase. Ya te pasó con los días de la semana, con English y con I. En español los escribimos con minúscula: enero, mayo, septiembre.",
+    "scenes": [
+      {
+        "emoji": "🌼",
+        "en": "My birthday is in May.",
+        "es": "Mi cumpleaños es en mayo.",
+        "pron": "mái bérzdei is in méi"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cuál está bien escrita?",
+        "answer": "I like July.",
+        "options": [
+          "I like July.",
+          "I like july."
+        ],
+        "say": "I like July."
+      }
+    ]
+  },
+  {
+    "id": "t-may-dos",
+    "block": 22,
+    "emoji": "🌼",
+    "kind": "truco",
+    "title": {
+      "es": "May es un mes y también otra cosa",
+      "en": "May is two things"
+    },
+    "idea": "«May» con mayúscula es el mes de mayo. Pero «may» en minúscula quiere decir «puede que», y se parece mucho a «can». La diferencia es la mayúscula, así que aquí escribir bien no es un adorno: cambia lo que dices.",
+    "scenes": [
+      {
+        "emoji": "🌼",
+        "en": "May",
+        "es": "mayo",
+        "pron": "méi"
+      },
+      {
+        "emoji": "🧗",
+        "en": "can",
+        "es": "saber / poder",
+        "pron": "can"
+      }
+    ],
+    "play": [
+      {
+        "q": "«My birthday is in May» habla de…",
+        "answer": "El mes de mayo",
+        "options": [
+          "El mes de mayo",
+          "Algo que puede pasar"
+        ],
+        "say": "My birthday is in May."
+      }
+    ]
+  },
+  {
+    "id": "t-estaciones-cuatro",
+    "block": 22,
+    "emoji": "🍂",
+    "kind": "truco",
+    "title": {
+      "es": "Las cuatro estaciones",
+      "en": "The four seasons"
+    },
+    "idea": "spring, summer, autumn, winter. Dos son regalo: «autumn» no se parece a otoño, pero los ingleses también dicen «fall», que es caerse, por las hojas que caen. Y ojo: estas cuatro van en MINÚSCULA, al revés que los meses.",
+    "scenes": [
+      {
+        "emoji": "🌷",
+        "en": "spring",
+        "es": "primavera",
+        "pron": "spring"
+      },
+      {
+        "emoji": "🍂",
+        "en": "autumn",
+        "es": "otoño",
+        "pron": "ótam"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cómo se escriben las estaciones?",
+        "answer": "En minúscula",
+        "options": [
+          "En minúscula",
+          "En mayúscula, como los meses"
+        ],
+        "say": "autumn"
+      }
+    ]
+  },
+  {
+    "id": "t-august-muda",
+    "block": 22,
+    "emoji": "🌅",
+    "kind": "truco",
+    "title": {
+      "es": "La u que no se oye de August",
+      "en": "The silent u"
+    },
+    "idea": "«August» se escribe con au y suena «ógast»: esa u no se oye como u. Y en «February» pasa algo parecido: la primera r casi desaparece y muchos ingleses dicen «fébrueri». Los meses largos son de los que hay que escuchar.",
+    "scenes": [
+      {
+        "emoji": "🌅",
+        "en": "August",
+        "es": "agosto",
+        "pron": "ógast"
+      },
+      {
+        "emoji": "💝",
+        "en": "February",
+        "es": "febrero",
+        "pron": "fébrueri"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cómo suena «August»?",
+        "answer": "ógast",
+        "options": [
+          "áugust",
+          "ógast",
+          "augúste"
+        ],
+        "say": "August"
+      }
+    ]
   }
 ]

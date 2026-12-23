@@ -1,0 +1,35 @@
+{
+  "block": 22,
+  "words": [
+    {"id": "w-january", "en": "January", "es": "enero", "pron": "yániueri", "pos": "nombre", "block": 22, "emoji": "❄️", "syllables": 4, "stress": 1},
+    {"id": "w-summer", "en": "summer", "es": "verano", "pron": "sáme", "pos": "nombre", "block": 22, "emoji": "🏖️", "syllables": 2, "stress": 1},
+    {"id": "w-winter", "en": "winter", "es": "invierno", "pron": "uínte", "pos": "nombre", "block": 22, "emoji": "⛄", "syllables": 2, "stress": 1},
+    {"id": "w-may", "en": "May", "es": "mayo", "pron": "méi", "pos": "nombre", "block": 22, "emoji": "🌼", "syllables": 1, "stress": 1},
+    {"id": "w-july", "en": "July", "es": "julio", "pron": "yulái", "pos": "nombre", "block": 22, "emoji": "🌞", "syllables": 2, "stress": 2},
+    {"id": "w-spring", "en": "spring", "es": "primavera", "pron": "spring", "pos": "nombre", "block": 22, "emoji": "🌷", "syllables": 1, "stress": 1},
+    {"id": "w-autumn", "en": "autumn", "es": "otoño", "pron": "ótam", "pos": "nombre", "block": 22, "emoji": "🍂", "syllables": 2, "stress": 1},
+    {"id": "w-december", "en": "December", "es": "diciembre", "pron": "disémbe", "pos": "nombre", "block": 22, "emoji": "🎄", "syllables": 3, "stress": 2},
+    {"id": "w-february", "en": "February", "es": "febrero", "pron": "fébrueri", "pos": "nombre", "block": 22, "emoji": "💝", "syllables": 4, "stress": 1},
+    {"id": "w-march", "en": "March", "es": "marzo", "pron": "mach", "pos": "nombre", "block": 22, "emoji": "🌬️", "syllables": 1, "stress": 1},
+    {"id": "w-april", "en": "April", "es": "abril", "pron": "éipril", "pos": "nombre", "block": 22, "emoji": "🌦️", "syllables": 2, "stress": 1},
+    {"id": "w-june", "en": "June", "es": "junio", "pron": "yun", "pos": "nombre", "block": 22, "emoji": "🍓", "syllables": 1, "stress": 1},
+    {"id": "w-august", "en": "August", "es": "agosto", "pron": "ógast", "pos": "nombre", "block": 22, "emoji": "🌅", "syllables": 2, "stress": 1},
+    {"id": "w-september", "en": "September", "es": "septiembre", "pron": "septémbe", "pos": "nombre", "block": 22, "emoji": "🎒", "syllables": 3, "stress": 2},
+    {"id": "w-october", "en": "October", "es": "octubre", "pron": "octóube", "pos": "nombre", "block": 22, "emoji": "🎃", "syllables": 4, "stress": 2},
+    {"id": "w-november", "en": "November", "es": "noviembre", "pron": "novémbe", "pos": "nombre", "block": 22, "emoji": "🌧️", "syllables": 3, "stress": 2}
+  ],
+  "sentences": [
+    {"id": "s-january-is-cold", "en": "January is very cold.", "es": "Enero es muy frío.", "pron": "yániueri is véri cóuld", "block": 22, "emoji": "❄️", "words": ["w-january"]},
+    {"id": "s-i-like-summer", "en": "I like summer. It is hot!", "es": "Me gusta el verano. ¡Hace calor!", "pron": "ái láik sáme. it is jot", "block": 22, "emoji": "🏖️", "words": ["w-summer"]},
+    {"id": "s-in-winter-i-sleep", "en": "In winter I sleep in my bed.", "es": "En invierno duermo en mi cama.", "pron": "in uínte ái slip in mái bed", "block": 22, "emoji": "⛄", "words": ["w-winter"]},
+    {"id": "s-my-birthday-is-in-may", "en": "My birthday is in May.", "es": "Mi cumpleaños es en mayo.", "pron": "mái bérzdei is in méi", "block": 22, "emoji": "🌼", "words": ["w-may"]},
+    {"id": "s-in-july-we-go-beach", "en": "In July we go to the beach.", "es": "En julio vamos a la playa.", "pron": "in yulái uí góu tu de bich", "block": 22, "emoji": "🌞", "words": ["w-july"]},
+    {"id": "s-flowers-in-spring", "en": "There are flowers in spring.", "es": "Hay flores en primavera.", "pron": "déa a fláues in spring", "block": 22, "emoji": "🌷", "words": ["w-spring"]},
+    {"id": "s-autumn-is-brown", "en": "Autumn is brown and orange.", "es": "El otoño es marrón y naranja.", "pron": "ótam is bráun and órinch", "block": 22, "emoji": "🍂", "words": ["w-autumn"], "extra": true},
+    {"id": "s-december-is-last", "en": "In December it is cold.", "es": "En diciembre hace frío.", "pron": "in disémbe it is cóuld", "block": 22, "emoji": "🎄", "words": ["w-december"], "extra": true},
+    {"id": "s-february-is-short", "en": "February is very short.", "es": "Febrero es muy corto.", "pron": "fébrueri is véri shot", "block": 22, "emoji": "💝", "words": ["w-february"], "extra": true},
+    {"id": "s-march-and-april", "en": "I like March and April.", "es": "Me gustan marzo y abril.", "pron": "ái láik mach and éipril", "block": 22, "emoji": "🌦️", "words": ["w-march", "w-april"], "extra": true},
+    {"id": "s-june-july-august", "en": "June, July and August!", "es": "¡Junio, julio y agosto!", "pron": "yun, yulái and ógast", "block": 22, "emoji": "🌅", "words": ["w-june", "w-august"], "extra": true},
+    {"id": "s-school-in-september", "en": "I go to school in September.", "es": "Voy al cole en septiembre.", "pron": "ái góu tu scul in septémbe", "block": 22, "emoji": "🎒", "words": ["w-september"], "extra": true}
+  ]
+}

@@ -292,6 +292,16 @@
         "es": "Por favor y gracias",
         "en": "Please and thank you"
       }
+    },
+    {
+      "n": 22,
+      "file": "22-months-seasons.json",
+      "stage": 8,
+      "emoji": "📅",
+      "title": {
+        "es": "Meses y estaciones",
+        "en": "Months and seasons"
+      }
     }
   ]
 }
