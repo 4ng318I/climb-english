@@ -332,6 +332,16 @@
         "es": "De compras",
         "en": "Shopping"
       }
+    },
+    {
+      "n": 26,
+      "file": "26-questions-verbs.json",
+      "stage": 8,
+      "emoji": "🧭",
+      "title": {
+        "es": "Preguntas y verbos",
+        "en": "Questions and verbs"
+      }
     }
   ]
 }

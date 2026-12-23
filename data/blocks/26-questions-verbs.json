@@ -1,0 +1,35 @@
+{
+  "block": 26,
+  "words": [
+    {"id": "w-why", "en": "why", "es": "por qué", "pron": "uái", "pos": "pregunta", "block": 26, "emoji": "🤔", "syllables": 1, "stress": 1},
+    {"id": "w-because", "en": "because", "es": "porque", "pron": "bicós", "pos": "palabrita", "block": 26, "emoji": "💡", "syllables": 2, "stress": 2},
+    {"id": "w-left", "en": "left", "es": "izquierda", "pron": "left", "pos": "nombre", "block": 26, "emoji": "⬅️", "syllables": 1, "stress": 1},
+    {"id": "w-right", "en": "right", "es": "derecha", "pron": "ráit", "pos": "nombre", "block": 26, "emoji": "➡️", "syllables": 1, "stress": 1},
+    {"id": "w-say", "en": "say", "es": "decir", "pron": "séi", "pos": "acción", "block": 26, "emoji": "💬", "syllables": 1, "stress": 1},
+    {"id": "w-think", "en": "think", "es": "pensar", "pron": "zink", "pos": "acción", "block": 26, "emoji": "🧠", "syllables": 1, "stress": 1},
+    {"id": "w-between", "en": "between", "es": "entre", "pron": "bituín", "pos": "palabrita", "block": 26, "emoji": "↔️", "syllables": 2, "stress": 2},
+    {"id": "w-tell", "en": "tell", "es": "contar", "pron": "tel", "pos": "acción", "block": 26, "emoji": "🗣️", "syllables": 1, "stress": 1},
+    {"id": "w-ask", "en": "ask", "es": "preguntar", "pron": "ask", "pos": "acción", "block": 26, "emoji": "🙋‍♀️", "syllables": 1, "stress": 1},
+    {"id": "w-wait", "en": "wait", "es": "esperar", "pron": "uéit", "pos": "acción", "block": 26, "emoji": "⏳", "syllables": 1, "stress": 1},
+    {"id": "w-take", "en": "take", "es": "coger", "pron": "téik", "pos": "acción", "block": 26, "emoji": "🤲", "syllables": 1, "stress": 1},
+    {"id": "w-out", "en": "out", "es": "fuera", "pron": "áut", "pos": "palabrita", "block": 26, "emoji": "🚪", "syllables": 1, "stress": 1},
+    {"id": "w-in-front-of", "en": "in front of", "es": "delante de", "pron": "in frant av", "pos": "palabrita", "block": 26, "emoji": "🔜", "syllables": 3, "stress": 2},
+    {"id": "w-without", "en": "without", "es": "sin", "pron": "uidáut", "pos": "palabrita", "block": 26, "emoji": "🙅", "syllables": 2, "stress": 2},
+    {"id": "w-into", "en": "into", "es": "hacia dentro", "pron": "íntu", "pos": "palabrita", "block": 26, "emoji": "📥", "syllables": 2, "stress": 1},
+    {"id": "w-understand", "en": "understand", "es": "entender", "pron": "andestánd", "pos": "acción", "block": 26, "emoji": "✅", "syllables": 3, "stress": 3}
+  ],
+  "sentences": [
+    {"id": "s-why-are-you-happy", "en": "Why are you happy?", "es": "¿Por qué estás contenta?", "pron": "uái a iú jápi", "block": 26, "emoji": "🤔", "words": ["w-why"]},
+    {"id": "s-because-i-can-climb", "en": "Because I can climb!", "es": "¡Porque sé escalar!", "pron": "bicós ái can cláim", "block": 26, "emoji": "💡", "words": ["w-because"]},
+    {"id": "s-the-door-is-on-the-left", "en": "The door is on the left.", "es": "La puerta está a la izquierda.", "pron": "de do is on de left", "block": 26, "emoji": "⬅️", "words": ["w-left"]},
+    {"id": "s-my-hand-is-on-the-right", "en": "My bike is on the right.", "es": "Mi bici está a la derecha.", "pron": "mái báik is on de ráit", "block": 26, "emoji": "➡️", "words": ["w-right"]},
+    {"id": "s-i-say-good-morning", "en": "I say good morning.", "es": "Digo buenos días.", "pron": "ái séi gud mónin", "block": 26, "emoji": "💬", "words": ["w-say"]},
+    {"id": "s-i-think-it-is-nice", "en": "I think it is nice.", "es": "Creo que es bonito.", "pron": "ái zink it is náis", "block": 26, "emoji": "🧠", "words": ["w-think"]},
+    {"id": "s-between-the-chairs", "en": "The cat is between the chairs.", "es": "El gato está entre las sillas.", "pron": "de cat is bituín de chéas", "block": 26, "emoji": "↔️", "words": ["w-between"], "extra": true},
+    {"id": "s-tell-me-a-story", "en": "Tell me a story!", "es": "¡Cuéntame un cuento!", "pron": "tel mi a stóri", "block": 26, "emoji": "🗣️", "words": ["w-tell"], "extra": true},
+    {"id": "s-ask-your-teacher", "en": "Ask your teacher!", "es": "¡Pregunta a tu profe!", "pron": "ask ió tíche", "block": 26, "emoji": "🙋‍♀️", "words": ["w-ask"], "extra": true},
+    {"id": "s-wait-for-me", "en": "Wait for me, please!", "es": "¡Espérame, por favor!", "pron": "uéit fo mi, plis", "block": 26, "emoji": "⏳", "words": ["w-wait"], "extra": true},
+    {"id": "s-take-my-hand", "en": "Take my hand!", "es": "¡Coge mi mano!", "pron": "téik mái jand", "block": 26, "emoji": "🤲", "words": ["w-take"], "extra": true},
+    {"id": "s-i-understand-english", "en": "I understand English!", "es": "¡Entiendo inglés!", "pron": "ái andestánd ínglish", "block": 26, "emoji": "✅", "words": ["w-understand"], "extra": true}
+  ]
+}

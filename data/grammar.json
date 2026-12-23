@@ -4849,5 +4849,217 @@
         "say": "of"
       }
     ]
+  },
+  {
+    "id": "g-why-because",
+    "block": 26,
+    "emoji": "🤔",
+    "kind": "regla",
+    "title": {
+      "es": "Preguntar por qué y contestar porque",
+      "en": "Why and because"
+    },
+    "idea": "«why» es la pregunta: ¿por qué? «because» es la respuesta: porque. En español se escriben casi igual («por qué» y «porque») y por eso nos liamos; en inglés no se parecen en nada, así que aquí lo tienes más fácil que nosotros. Y fíjate: why empieza con wh, como what, where y when.",
+    "scenes": [
+      {
+        "emoji": "🤔",
+        "en": "Why are you happy?",
+        "es": "¿Por qué estás contenta?",
+        "pron": "uái a iú jápi"
+      },
+      {
+        "emoji": "💡",
+        "en": "Because I can climb!",
+        "es": "¡Porque sé escalar!",
+        "pron": "bicós ái can cláim"
+      }
+    ],
+    "play": [
+      {
+        "en": "___ are you happy?",
+        "answer": "Why",
+        "options": [
+          "Why",
+          "Because",
+          "What"
+        ],
+        "es": "¿Por qué estás contenta?"
+      },
+      {
+        "en": "___ I can climb!",
+        "answer": "Because",
+        "options": [
+          "Because",
+          "Why",
+          "When"
+        ],
+        "es": "¡Porque sé escalar!"
+      }
+    ]
+  },
+  {
+    "id": "g-left-right",
+    "block": 26,
+    "emoji": "⬅️",
+    "kind": "regla",
+    "title": {
+      "es": "A la izquierda y a la derecha",
+      "en": "On the left and on the right"
+    },
+    "idea": "Para decir de qué lado está algo: «on the left» (a la izquierda) y «on the right» (a la derecha). Va con «on», igual que encima de la mesa. Y «right» hace dos trabajos: es derecha y también quiere decir «correcto». Si alguien dice «That's right!» no habla de lados: te está diciendo que sí.",
+    "scenes": [
+      {
+        "emoji": "⬅️",
+        "en": "on the left",
+        "es": "a la izquierda",
+        "pron": "on de left"
+      },
+      {
+        "emoji": "➡️",
+        "en": "on the right",
+        "es": "a la derecha",
+        "pron": "on de ráit"
+      }
+    ],
+    "play": [
+      {
+        "en": "The door is on the ___.",
+        "answer": "left",
+        "options": [
+          "left",
+          "right",
+          "out"
+        ],
+        "es": "La puerta está a la izquierda."
+      },
+      {
+        "q": "«right» puede ser…",
+        "answer": "Derecha, o correcto",
+        "options": [
+          "Derecha, o correcto",
+          "Solo derecha"
+        ],
+        "say": "right"
+      }
+    ]
+  },
+  {
+    "id": "t-say-tell",
+    "block": 26,
+    "emoji": "🗣️",
+    "kind": "truco",
+    "title": {
+      "es": "Say y tell no son lo mismo",
+      "en": "Say is not tell"
+    },
+    "idea": "Las dos se traducen por decir, pero «tell» SIEMPRE lleva a quién: tell me, tell your mum. «say» va sin eso: I say good morning. Regla corta: si detrás viene una persona, va tell; si no, va say.",
+    "scenes": [
+      {
+        "emoji": "💬",
+        "en": "I say good morning.",
+        "es": "Digo buenos días.",
+        "pron": "ái séi gud mónin"
+      },
+      {
+        "emoji": "🗣️",
+        "en": "Tell me a story!",
+        "es": "¡Cuéntame un cuento!",
+        "pron": "tel mi a stóri"
+      }
+    ],
+    "play": [
+      {
+        "en": "___ me a story!",
+        "answer": "Tell",
+        "options": [
+          "Tell",
+          "Say",
+          "Ask"
+        ],
+        "es": "¡Cuéntame un cuento!"
+      },
+      {
+        "q": "Si detrás viene una persona, ¿cuál va?",
+        "answer": "tell",
+        "options": [
+          "tell",
+          "say"
+        ],
+        "say": "tell"
+      }
+    ]
+  },
+  {
+    "id": "t-wh-cuatro",
+    "block": 26,
+    "emoji": "❓",
+    "kind": "truco",
+    "title": {
+      "es": "Las preguntas empiezan por wh",
+      "en": "Questions start with wh"
+    },
+    "idea": "Júntalas y verás el patrón: what (qué), where (dónde), when (cuándo), why (por qué), who (quién). Todas empiezan por wh. Si una palabra empieza por wh, casi seguro que es una pregunta. Y acuérdate: en todas calla la h menos en «who», que es la rebelde.",
+    "scenes": [
+      {
+        "emoji": "🤔",
+        "en": "why",
+        "es": "por qué",
+        "pron": "uái"
+      },
+      {
+        "emoji": "🗺️",
+        "en": "where",
+        "es": "dónde",
+        "pron": "uéa"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cuál de estas NO es una pregunta?",
+        "answer": "white",
+        "options": [
+          "what",
+          "white",
+          "when"
+        ],
+        "say": "white"
+      }
+    ]
+  },
+  {
+    "id": "t-think-th",
+    "block": 26,
+    "emoji": "🧠",
+    "kind": "truco",
+    "title": {
+      "es": "Think lleva la th de three",
+      "en": "Think has the three th"
+    },
+    "idea": "«think» empieza con la th sin voz, la de «three» y «thirty»: la lengua entre los dientes, sin que vibre. No es la suave de «this». Y «without» lleva las dos cosas que ya sabes: la th suave y «out» pegado detrás.",
+    "scenes": [
+      {
+        "emoji": "🧠",
+        "en": "think",
+        "es": "pensar",
+        "pron": "zink"
+      },
+      {
+        "emoji": "🙅",
+        "en": "without",
+        "es": "sin",
+        "pron": "uidáut"
+      }
+    ],
+    "play": [
+      {
+        "q": "La th de «think» es…",
+        "answer": "La de three, sin vibrar",
+        "options": [
+          "La de three, sin vibrar",
+          "La de this, con voz"
+        ],
+        "say": "think"
+      }
+    ]
   }
 ]
