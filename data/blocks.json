@@ -302,6 +302,16 @@
         "es": "Meses y estaciones",
         "en": "Months and seasons"
       }
+    },
+    {
+      "n": 23,
+      "file": "23-time-dates.json",
+      "stage": 8,
+      "emoji": "⏰",
+      "title": {
+        "es": "Tiempo y fechas",
+        "en": "Time and dates"
+      }
     }
   ]
 }

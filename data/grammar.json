@@ -4276,5 +4276,168 @@
         "say": "August"
       }
     ]
+  },
+  {
+    "id": "g-ordinales",
+    "block": 23,
+    "emoji": "🥇",
+    "kind": "regla",
+    "title": {
+      "es": "Primero, segundo, tercero…",
+      "en": "First, second, third"
+    },
+    "idea": "Para decir en qué puesto va algo, al número le crece «-th» al final: four → fourth, six → sixth, ten → tenth. Con eso tienes casi todos. Los tres primeros son rebeldes y hay que aprendérselos: one → first, two → second, three → third. Y «five» cambia un poco al crecer: five → fifth, con f. Igual que en español decimos primero y segundo, no «unero».",
+    "scenes": [
+      {
+        "emoji": "🥇",
+        "en": "first",
+        "es": "primero",
+        "pron": "ferst"
+      },
+      {
+        "emoji": "🥈",
+        "en": "second",
+        "es": "segundo",
+        "pron": "sécand"
+      },
+      {
+        "emoji": "4️⃣",
+        "en": "fourth",
+        "es": "cuarto",
+        "pron": "forz"
+      }
+    ],
+    "play": [
+      {
+        "en": "January is the ___ month.",
+        "answer": "first",
+        "options": [
+          "first",
+          "one",
+          "firsth"
+        ],
+        "es": "Enero es el primer mes."
+      },
+      {
+        "q": "Si «five» es cinco, ¿cómo será «quinto»?",
+        "answer": "fifth",
+        "options": [
+          "fifth",
+          "fiveth",
+          "fiver"
+        ],
+        "say": "fifth"
+      }
+    ]
+  },
+  {
+    "id": "t-in-mes",
+    "block": 23,
+    "emoji": "🗓️",
+    "kind": "truco",
+    "title": {
+      "es": "Con los meses va «in»",
+      "en": "Months take in"
+    },
+    "idea": "Para decir en qué mes pasa algo, se pone «in» delante: in May, in July, in December. Con los días no: ahí va «on» (on Monday). Y con la hora, «at» (at seven). Tres palabritas distintas para tres cosas que en español son «en».",
+    "scenes": [
+      {
+        "emoji": "🌼",
+        "en": "in May",
+        "es": "en mayo",
+        "pron": "in méi"
+      },
+      {
+        "emoji": "📅",
+        "en": "on Monday",
+        "es": "el lunes",
+        "pron": "on mándei"
+      }
+    ],
+    "play": [
+      {
+        "en": "My birthday is ___ July.",
+        "answer": "in",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "es": "Mi cumpleaños es en julio."
+      }
+    ]
+  },
+  {
+    "id": "t-ayer-hoy-manana",
+    "block": 23,
+    "emoji": "🔙",
+    "kind": "truco",
+    "title": {
+      "es": "Ayer, hoy y mañana",
+      "en": "Yesterday, today, tomorrow"
+    },
+    "idea": "Las tres acaban pegadas a un trozo que ya conoces. «today» es to + day, y ya la partiste. «yesterday» acaba en day también: es «el día de ayer». Y «tomorrow» es la rara de las tres, porque no lleva day por ningún lado.",
+    "scenes": [
+      {
+        "emoji": "🔙",
+        "en": "yesterday",
+        "es": "ayer",
+        "pron": "iéstedei"
+      },
+      {
+        "emoji": "🗓️",
+        "en": "today",
+        "es": "hoy",
+        "pron": "tudéi"
+      },
+      {
+        "emoji": "🌄",
+        "en": "tomorrow",
+        "es": "mañana",
+        "pron": "tumórou"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cuál de las tres NO acaba en «day»?",
+        "answer": "tomorrow",
+        "options": [
+          "yesterday",
+          "today",
+          "tomorrow"
+        ],
+        "say": "tomorrow"
+      }
+    ]
+  },
+  {
+    "id": "t-oclock-apostrofo",
+    "block": 23,
+    "emoji": "🕐",
+    "kind": "truco",
+    "title": {
+      "es": "El apóstrofo de o'clock",
+      "en": "The apostrophe in o'clock"
+    },
+    "idea": "«o'clock» lleva un apóstrofo porque antes se decía «of the clock», o sea «del reloj», y se comieron casi todo. Ya conoces ese apóstrofo de «don't» y «can't»: marca el sitio de las letras que faltan. Solo se usa con las horas en punto.",
+    "scenes": [
+      {
+        "emoji": "🕐",
+        "en": "It is seven o'clock.",
+        "es": "Son las siete en punto.",
+        "pron": "it is séven oclóc"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Por qué lleva apóstrofo «o'clock»?",
+        "answer": "Porque faltan letras",
+        "options": [
+          "Porque faltan letras",
+          "Porque es una hora"
+        ],
+        "say": "o'clock"
+      }
+    ]
   }
 ]

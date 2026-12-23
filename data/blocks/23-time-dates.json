@@ -1,0 +1,35 @@
+{
+  "block": 23,
+  "words": [
+    {"id": "w-yesterday", "en": "yesterday", "es": "ayer", "pron": "iéstedei", "pos": "nombre", "block": 23, "emoji": "🔙", "syllables": 3, "stress": 1},
+    {"id": "w-month", "en": "month", "es": "mes", "pron": "manz", "pos": "nombre", "block": 23, "emoji": "🗓️", "syllables": 1, "stress": 1},
+    {"id": "w-first", "en": "first", "es": "primero", "pron": "ferst", "pos": "número", "block": 23, "emoji": "🥇", "syllables": 1, "stress": 1},
+    {"id": "w-year", "en": "year", "es": "año", "pron": "íe", "pos": "nombre", "block": 23, "emoji": "🎆", "syllables": 1, "stress": 1},
+    {"id": "w-second", "en": "second", "es": "segundo", "pron": "sécand", "pos": "número", "block": 23, "emoji": "🥈", "syllables": 2, "stress": 1},
+    {"id": "w-afternoon", "en": "afternoon", "es": "la tarde", "pron": "aftenún", "pos": "nombre", "block": 23, "emoji": "🌤️", "syllables": 3, "stress": 3},
+    {"id": "w-third", "en": "third", "es": "tercero", "pron": "zerd", "pos": "número", "block": 23, "emoji": "🥉", "syllables": 1, "stress": 1},
+    {"id": "w-before", "en": "before", "es": "antes", "pron": "bifó", "pos": "palabrita", "block": 23, "emoji": "⏪", "syllables": 2, "stress": 2},
+    {"id": "w-after", "en": "after", "es": "después", "pron": "áfte", "pos": "palabrita", "block": 23, "emoji": "⏩", "syllables": 2, "stress": 1},
+    {"id": "w-oclock", "en": "o'clock", "es": "en punto", "pron": "oclóc", "pos": "palabrita", "block": 23, "emoji": "🕐", "syllables": 2, "stress": 2},
+    {"id": "w-season", "en": "season", "es": "estación", "pron": "sísan", "pos": "nombre", "block": 23, "emoji": "🔄", "syllables": 2, "stress": 1},
+    {"id": "w-age", "en": "age", "es": "edad", "pron": "éich", "pos": "nombre", "block": 23, "emoji": "🎂", "syllables": 1, "stress": 1},
+    {"id": "w-fourth", "en": "fourth", "es": "cuarto", "pron": "forz", "pos": "número", "block": 23, "emoji": "4️⃣", "syllables": 1, "stress": 1},
+    {"id": "w-fifth", "en": "fifth", "es": "quinto", "pron": "fifz", "pos": "número", "block": 23, "emoji": "5️⃣", "syllables": 1, "stress": 1},
+    {"id": "w-next", "en": "next", "es": "siguiente", "pron": "necst", "pos": "cualidad", "block": 23, "emoji": "➡️", "syllables": 1, "stress": 1},
+    {"id": "w-evening", "en": "evening", "es": "la noche (pronto)", "pron": "ívnin", "pos": "nombre", "block": 23, "emoji": "🌆", "syllables": 2, "stress": 1}
+  ],
+  "sentences": [
+    {"id": "s-yesterday-was-monday", "en": "Yesterday I play with my dog.", "es": "Ayer juego con mi perro.", "pron": "iéstedei ái pléi uíd mái dog", "block": 23, "emoji": "🔙", "words": ["w-yesterday"]},
+    {"id": "s-a-month-has-four-weeks", "en": "A month has four weeks.", "es": "Un mes tiene cuatro semanas.", "pron": "a manz jas fo uíks", "block": 23, "emoji": "🗓️", "words": ["w-month"]},
+    {"id": "s-january-is-the-first", "en": "January is the first month.", "es": "Enero es el primer mes.", "pron": "yániueri is de ferst manz", "block": 23, "emoji": "🥇", "words": ["w-first", "w-month"]},
+    {"id": "s-a-year-has-twelve", "en": "A year has twelve months.", "es": "Un año tiene doce meses.", "pron": "a íe jas tuélv manz", "block": 23, "emoji": "🎆", "words": ["w-year", "w-month"]},
+    {"id": "s-february-is-second", "en": "February is the second month.", "es": "Febrero es el segundo mes.", "pron": "fébrueri is de sécand manz", "block": 23, "emoji": "🥈", "words": ["w-second"]},
+    {"id": "s-i-climb-in-afternoon", "en": "I climb in the afternoon.", "es": "Escalo por la tarde.", "pron": "ái cláim in de aftenún", "block": 23, "emoji": "🌤️", "words": ["w-afternoon"]},
+    {"id": "s-march-is-the-third", "en": "March is the third month.", "es": "Marzo es el tercer mes.", "pron": "mach is de zerd manz", "block": 23, "emoji": "🥉", "words": ["w-third"], "extra": true},
+    {"id": "s-breakfast-before-school", "en": "I eat breakfast before school.", "es": "Desayuno antes del cole.", "pron": "ái it brécfest bifó scul", "block": 23, "emoji": "⏪", "words": ["w-before"], "extra": true},
+    {"id": "s-i-sing-after-dinner", "en": "I sing after dinner.", "es": "Canto después de cenar.", "pron": "ái sing áfte díne", "block": 23, "emoji": "⏩", "words": ["w-after"], "extra": true},
+    {"id": "s-it-is-seven-oclock", "en": "It is seven o'clock.", "es": "Son las siete en punto.", "pron": "it is séven oclóc", "block": 23, "emoji": "🕐", "words": ["w-oclock"], "extra": true},
+    {"id": "s-spring-is-my-season", "en": "Spring is my favourite season.", "es": "La primavera es mi estación favorita.", "pron": "spring is mái féivrit sísan", "block": 23, "emoji": "🔄", "words": ["w-season"], "extra": true},
+    {"id": "s-next-year-i-am-eleven", "en": "Next year I am eleven.", "es": "El año que viene tengo once.", "pron": "necst íe ái am iléven", "block": 23, "emoji": "➡️", "words": ["w-next", "w-year"], "extra": true}
+  ]
+}
