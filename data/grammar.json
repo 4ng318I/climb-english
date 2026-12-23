@@ -4439,5 +4439,214 @@
         "say": "o'clock"
       }
     ]
+  },
+  {
+    "id": "g-posesivos",
+    "block": 24,
+    "emoji": "👨‍👩‍👧",
+    "kind": "regla",
+    "title": {
+      "es": "De quién es cada cosa",
+      "en": "Whose is it"
+    },
+    "idea": "Ya sabes «my» (mío) y «your» (tuyo). Faltan los demás: «his» si es de un chico, «her» si es de una chica, «our» si es de nosotras y «their» si es de ellos. Y ojo a lo importante: en inglés NO cambian con la cosa. Se dice his hat y his shoes, igual. En español sí cambia: su gorro, sus zapatos.",
+    "scenes": [
+      {
+        "emoji": "👦",
+        "en": "his hat",
+        "es": "su gorro (de él)",
+        "pron": "jis jat"
+      },
+      {
+        "emoji": "👧",
+        "en": "her dress",
+        "es": "su vestido (de ella)",
+        "pron": "jer dres"
+      },
+      {
+        "emoji": "👫",
+        "en": "their dog",
+        "es": "su perro (de ellos)",
+        "pron": "déa dog"
+      }
+    ],
+    "play": [
+      {
+        "en": "My sister: ___ dress is pink.",
+        "answer": "her",
+        "options": [
+          "her",
+          "his",
+          "our"
+        ],
+        "es": "Mi hermana: su vestido es rosa."
+      },
+      {
+        "en": "My dad: ___ hat is new.",
+        "answer": "his",
+        "options": [
+          "her",
+          "his",
+          "their"
+        ],
+        "es": "Mi padre: su gorro es nuevo."
+      }
+    ]
+  },
+  {
+    "id": "g-this-that",
+    "block": 24,
+    "emoji": "👉",
+    "kind": "regla",
+    "title": {
+      "es": "Esto de aquí, eso de allí",
+      "en": "This here, that there"
+    },
+    "idea": "Cuatro palabritas para señalar. Si está CERCA: «this» para una cosa y «these» para varias. Si está LEJOS: «that» para una y «those» para varias. Truco para acordarte: las de cerca llevan i, las de lejos llevan o.",
+    "scenes": [
+      {
+        "emoji": "👉",
+        "en": "this bike",
+        "es": "esta bici (aquí)",
+        "pron": "dis báik"
+      },
+      {
+        "emoji": "🫵",
+        "en": "that bike",
+        "es": "esa bici (allí)",
+        "pron": "dat báik"
+      },
+      {
+        "emoji": "🫳",
+        "en": "these shoes",
+        "es": "estos zapatos (aquí)",
+        "pron": "dis shus"
+      }
+    ],
+    "play": [
+      {
+        "en": "___ is my bike!",
+        "answer": "That",
+        "options": [
+          "That",
+          "Those",
+          "These"
+        ],
+        "es": "¡Esa es mi bici!"
+      },
+      {
+        "en": "___ are my shoes.",
+        "answer": "These",
+        "options": [
+          "These",
+          "This",
+          "That"
+        ],
+        "es": "Estos son mis zapatos."
+      }
+    ]
+  },
+  {
+    "id": "t-this-these-oir",
+    "block": 24,
+    "emoji": "🔊",
+    "kind": "truco",
+    "title": {
+      "es": "This y these hay que oírlas",
+      "en": "Listen to this and these"
+    },
+    "idea": "Mis pistas escriben «dis» para las dos, y no es que se diga igual: es que no tengo letras para marcarlo. «this» lleva la i corta y «these» la i estirada, como «it» y «eat». Otra vez lo mismo: aquí la pista no te sirve y manda el altavoz. Y acuérdate de que al principio te sonarán iguales, y es normal.",
+    "scenes": [
+      {
+        "emoji": "👉",
+        "en": "this",
+        "es": "esta (una)",
+        "pron": "dis (corta)"
+      },
+      {
+        "emoji": "🫳",
+        "en": "these",
+        "es": "estas (varias)",
+        "pron": "dis (estirada)"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿En cuál se estira la i?",
+        "answer": "these",
+        "options": [
+          "these",
+          "this"
+        ],
+        "say": "these"
+      }
+    ]
+  },
+  {
+    "id": "t-their-there",
+    "block": 24,
+    "emoji": "👯",
+    "kind": "truco",
+    "title": {
+      "es": "Their y there, otra pareja",
+      "en": "Their and there"
+    },
+    "idea": "«their» (de ellos) y «there» (ahí, o el de «there is») suenan EXACTAMENTE igual: «déa». Se escriben distinto y no tienen nada que ver. Ya van cuatro parejas así: eye/I, wear/where, see/sea y ahora esta. Como siempre, se distinguen por lo que dice el resto de la frase.",
+    "scenes": [
+      {
+        "emoji": "👫",
+        "en": "their dog",
+        "es": "su perro",
+        "pron": "déa dog"
+      },
+      {
+        "emoji": "🏠",
+        "en": "There is a house.",
+        "es": "Hay una casa.",
+        "pron": "déa is a jáus"
+      }
+    ],
+    "play": [
+      {
+        "q": "«déa» puede ser…",
+        "answer": "De ellos, o ahí",
+        "options": [
+          "De ellos, o ahí",
+          "Solo de ellos",
+          "Solo ahí"
+        ],
+        "say": "their"
+      }
+    ]
+  },
+  {
+    "id": "t-people-plural",
+    "block": 24,
+    "emoji": "👥",
+    "kind": "truco",
+    "title": {
+      "es": "People ya es más de uno",
+      "en": "People is already many"
+    },
+    "idea": "«people» quiere decir gente, y ya va en plural por dentro: se dice «people are», nunca «people is», y nunca lleva una s al final. Es como «feet», que tampoco la lleva. Para una sola persona se dice «person».",
+    "scenes": [
+      {
+        "emoji": "👥",
+        "en": "There are people in the park.",
+        "es": "Hay gente en el parque.",
+        "pron": "déa a pípel in de pak"
+      }
+    ],
+    "play": [
+      {
+        "q": "¿Cuál está bien?",
+        "answer": "There are people.",
+        "options": [
+          "There are people.",
+          "There is people."
+        ],
+        "say": "There are people."
+      }
+    ]
   }
 ]

@@ -312,6 +312,16 @@
         "es": "Tiempo y fechas",
         "en": "Time and dates"
       }
+    },
+    {
+      "n": 24,
+      "file": "24-my-things.json",
+      "stage": 8,
+      "emoji": "👨‍👩‍👧",
+      "title": {
+        "es": "Mi familia y mis cosas",
+        "en": "My family and my things"
+      }
     }
   ]
 }

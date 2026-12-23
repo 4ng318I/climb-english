@@ -1,0 +1,35 @@
+{
+  "block": 24,
+  "words": [
+    {"id": "w-his", "en": "his", "es": "su (de él)", "pron": "jis", "pos": "palabrita", "block": 24, "emoji": "👦", "syllables": 1, "stress": 1},
+    {"id": "w-her", "en": "her", "es": "su (de ella)", "pron": "jer", "pos": "palabrita", "block": 24, "emoji": "👧", "syllables": 1, "stress": 1},
+    {"id": "w-that", "en": "that", "es": "ese / esa", "pron": "dat", "pos": "palabrita", "block": 24, "emoji": "👉", "syllables": 1, "stress": 1},
+    {"id": "w-our", "en": "our", "es": "nuestro", "pron": "áue", "pos": "palabrita", "block": 24, "emoji": "👨‍👩‍👧", "syllables": 1, "stress": 1},
+    {"id": "w-man", "en": "man", "es": "hombre", "pron": "man", "pos": "persona", "block": 24, "emoji": "🧔", "syllables": 1, "stress": 1},
+    {"id": "w-woman", "en": "woman", "es": "mujer", "pron": "úman", "pos": "persona", "block": 24, "emoji": "👩", "syllables": 2, "stress": 1},
+    {"id": "w-their", "en": "their", "es": "su (de ellos)", "pron": "déa", "pos": "palabrita", "block": 24, "emoji": "👫", "syllables": 1, "stress": 1},
+    {"id": "w-these", "en": "these", "es": "estos", "pron": "dis", "pos": "palabrita", "block": 24, "emoji": "🫳", "syllables": 1, "stress": 1},
+    {"id": "w-city", "en": "city", "es": "ciudad", "pron": "síti", "pos": "nombre", "block": 24, "emoji": "🏙️", "syllables": 2, "stress": 1},
+    {"id": "w-people", "en": "people", "es": "gente", "pron": "pípel", "pos": "persona", "block": 24, "emoji": "👥", "syllables": 2, "stress": 1},
+    {"id": "w-those", "en": "those", "es": "esos", "pron": "dóus", "pos": "palabrita", "block": 24, "emoji": "🫵", "syllables": 1, "stress": 1},
+    {"id": "w-young", "en": "young", "es": "joven", "pron": "iang", "pos": "cualidad", "block": 24, "emoji": "🌱", "syllables": 1, "stress": 1},
+    {"id": "w-child", "en": "child", "es": "niño", "pron": "cháild", "pos": "persona", "block": 24, "emoji": "🧒", "syllables": 1, "stress": 1},
+    {"id": "w-country", "en": "country", "es": "país", "pron": "cántri", "pos": "nombre", "block": 24, "emoji": "🗺️", "syllables": 2, "stress": 1},
+    {"id": "w-england", "en": "England", "es": "Inglaterra", "pron": "ínglend", "pos": "nombre", "block": 24, "emoji": "🏴", "syllables": 2, "stress": 1},
+    {"id": "w-spanish", "en": "Spanish", "es": "español", "pron": "spánish", "pos": "nombre", "block": 24, "emoji": "🇪🇸", "syllables": 2, "stress": 1}
+  ],
+  "sentences": [
+    {"id": "s-his-name-is-tom", "en": "My dad: his hat is new.", "es": "Mi padre: su gorro es nuevo.", "pron": "mái dad: jis jat is niú", "block": 24, "emoji": "👦", "words": ["w-his"]},
+    {"id": "s-her-dress-is-pink", "en": "My sister: her dress is pink.", "es": "Mi hermana: su vestido es rosa.", "pron": "mái síste: jer dres is pink", "block": 24, "emoji": "👧", "words": ["w-her"]},
+    {"id": "s-that-is-my-bike", "en": "That is my bike!", "es": "¡Esa es mi bici!", "pron": "dat is mái báik", "block": 24, "emoji": "👉", "words": ["w-that"]},
+    {"id": "s-our-house-is-big", "en": "Our house is big.", "es": "Nuestra casa es grande.", "pron": "áue jáus is big", "block": 24, "emoji": "👨‍👩‍👧", "words": ["w-our"]},
+    {"id": "s-the-man-is-tall", "en": "The man is very tall.", "es": "El hombre es muy alto.", "pron": "de man is véri tol", "block": 24, "emoji": "🧔", "words": ["w-man"]},
+    {"id": "s-the-woman-can-sing", "en": "The woman can sing.", "es": "La mujer sabe cantar.", "pron": "de úman can sing", "block": 24, "emoji": "👩", "words": ["w-woman"]},
+    {"id": "s-their-dog-is-small", "en": "Their dog is small.", "es": "Su perro es pequeño.", "pron": "déa dog is smol", "block": 24, "emoji": "👫", "words": ["w-their"], "extra": true},
+    {"id": "s-these-are-my-shoes", "en": "These are my shoes.", "es": "Estos son mis zapatos.", "pron": "dis a mái shus", "block": 24, "emoji": "🫳", "words": ["w-these"], "extra": true},
+    {"id": "s-i-live-in-a-city", "en": "I live in a city.", "es": "Vivo en una ciudad.", "pron": "ái liv in a síti", "block": 24, "emoji": "🏙️", "words": ["w-city"], "extra": true},
+    {"id": "s-people-in-the-park", "en": "There are people in the park.", "es": "Hay gente en el parque.", "pron": "déa a pípel in de pak", "block": 24, "emoji": "👥", "words": ["w-people"], "extra": true},
+    {"id": "s-spain-is-my-country", "en": "Spain is my country.", "es": "España es mi país.", "pron": "spéin is mái cántri", "block": 24, "emoji": "🗺️", "words": ["w-country"], "extra": true},
+    {"id": "s-in-england-they-speak", "en": "I learn English in England.", "es": "Aprendo inglés en Inglaterra.", "pron": "ái lern ínglish in ínglend", "block": 24, "emoji": "🏴", "words": ["w-england"], "extra": true}
+  ]
+}
