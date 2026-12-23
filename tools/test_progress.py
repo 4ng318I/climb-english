@@ -175,12 +175,12 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = "http://127.0.0.1:%d%s" % (srv.server_address[1], BASE)
 
-    todos = max(pub["bloques"])
+    ETAPA7 = 20                      # la etapa 7 son los bloques 1-20, no "todos"
     medio = progreso(pub, hasta=9, parcial=10, stageSeen=3,
                      medallas=[m for m in pub["medals"]
                                if m in ("first-word", "words-100", "sentence-25",
                                         "blocks-5", "stage-1", "stage-2", "stage-3")])
-    cima = progreso(pub, hasta=todos, parcial=None, stageSeen=7,
+    cima = progreso(pub, hasta=ETAPA7, parcial=None, stageSeen=7,
                     medallas=[m for m in pub["medals"] if m.startswith(("stage-", "words-", "blocks-"))])
 
     with sync_playwright() as pw:
@@ -191,7 +191,7 @@ def main():
         compara("A", medio, va)
         print("")
 
-        print("B) con la etapa 7 terminada (los %d bloques)" % todos)
+        print("B) con la etapa 7 terminada (los bloques 1-%d)" % ETAPA7)
         vb = abre(nav, url, cima)
         compara("B", cima, vb)
         ok(vb["stagesDone"] == 7,
