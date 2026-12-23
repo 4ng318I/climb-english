@@ -1039,5 +1039,10 @@
     "es": "Este número solo sube: lo que ya has acertado no se te quita nunca.",
     "en": "",
     "from": 100
+  },
+  "intruder_how_sentence": {
+    "es": "Escucha la frase y caza su dibujo",
+    "en": "Listen and catch the right picture",
+    "from": 60
   }
 }

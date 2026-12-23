@@ -881,6 +881,76 @@ def prueba_punteria(navegador, url):
     print("")
 
 
+def prueba_intruso(navegador, url):
+    """El intruso: el modo nuevo de oir una FRASE y elegir su dibujo."""
+    print("El intruso con frases")
+    ctx = navegador.new_context()
+    ctx.add_init_script(SEMBRAR_PALABRAS.replace(
+        "(() => {", "(() => { if (localStorage.getItem('climbenglish:progress')) return;", 1))
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    page.goto(url)
+    page.wait_for_selector(".play-big", timeout=25000)
+
+    # Se montan cuatro frases descubiertas con emoji distinto y se mira el reparto de modos.
+    r = page.evaluate("""async () => {
+      const { state, save } = await import('./js/core/store.js');
+      const { content } = await import('./js/core/content.js');
+      const vistos = new Set();
+      const frases = content.sentences.filter(s =>
+        s.emoji && !vistos.has(s.emoji) && vistos.add(s.emoji)).slice(0, 4);
+      for (const s of frases)
+        state.sentences[s.id] = { box: 2, learned: '2026-11-01', due: '2026-12-30',
+                                  last: '2026-11-02', ok: 3, seen: 4 };
+      save();
+      return { frases: frases.map(s => ({ id: s.id, emoji: s.emoji, en: s.en })) };
+    }""")
+    check(len(r["frases"]) >= 3, "hay frases descubiertas con emoji distinto (%d)" % len(r["frases"]))
+
+    page.goto(url + "#gym/intruder")
+    page.reload()
+    page.wait_for_selector(".options .opt", timeout=25000)
+
+    # El modo se reconoce por el texto de instrucciones, que es distinto en cada uno.
+    # Contar clics no vale: cuando se falla, la misma ronda se vuelve a pintar.
+    MODOS = {"caza la palabra": "palabra", "escucha y caza el dibujo": "oir palabra",
+             "escucha la frase": "frase"}
+    rondas, ultimo = [], None
+    for _ in range(30):
+        if not page.locator(".options .opt").count():
+            break
+        guia = plano(page.locator(".howto").first.inner_text()).lower()
+        modo = next((v for k, v in MODOS.items() if k in guia), "?")
+        emojis = page.evaluate(
+            "() => [...document.querySelectorAll('.options .opt .pic-emoji')].map(e => e.textContent)")
+        firma = (modo, tuple(emojis))
+        if firma != ultimo:
+            rondas.append(modo)
+            ultimo = firma
+            if emojis:
+                check(len(set(emojis)) == len(emojis),
+                      "ronda de %s sin emojis repetidos: %s" % (modo, emojis))
+        try:
+            page.locator(".options .opt:not([disabled]):not(.done)").first.click(timeout=2500, force=True)
+        except Exception:
+            break
+        page.wait_for_timeout(240)
+
+    print("      modos jugados: %s" % " / ".join(rondas))
+    check("palabra" in rondas, "hay rondas de elegir la palabra")
+    check("oir palabra" in rondas, "hay rondas de oir la palabra y elegir el dibujo")
+    check("frase" in rondas, "hay rondas de OIR LA FRASE y elegir su dibujo (modo nuevo)")
+    check(rondas[:3] == ["palabra", "oir palabra", "frase"],
+          "y se turnan por orden: %s" % rondas[:3])
+    # En el modo de frase las opciones son solo el emoji: el español delataria la respuesta.
+    check(page.evaluate("() => !document.querySelector('.options.pics .pic-es')"),
+          "las opciones de frase no llevan el español debajo")
+    check(not errs, "sin errores de JavaScript en el intruso: %s" % errs[:2])
+    ctx.close()
+    print("")
+
+
 def prueba_migracion(navegador, url):
     """Actualiza una tablet con progreso del esquema 1 y comprueba que no se pierde nada."""
     print("Actualizacion de una tablet con progreso guardado (esquema 1 -> 2)")
@@ -956,7 +1026,7 @@ def main():
         if solo:
             sueltas = {'tandas': prueba_tandas, 'gym': prueba_gym,
                        'lagartija': prueba_lagartija, 'migracion': prueba_migracion,
-                       'voz': prueba_voz, 'reto': prueba_reto, 'juegos': prueba_juegos, 'punteria': prueba_punteria}
+                       'voz': prueba_voz, 'reto': prueba_reto, 'juegos': prueba_juegos, 'punteria': prueba_punteria, 'intruso': prueba_intruso}
             if solo not in sueltas:
                 print('--solo admite: %s' % ', '.join(sorted(sueltas)))
                 return 2
@@ -1087,6 +1157,7 @@ def main():
         prueba_reto(navegador, url)
         prueba_juegos(navegador, url)
         prueba_punteria(navegador, url)
+        prueba_intruso(navegador, url)
 
         print("Dias sin conexion y una semana sin abrir")
         Handler.publicaciones += 1      # se publica algo mientras la tablet esta apagada
