@@ -496,6 +496,7 @@ Todas se lanzan desde la carpeta del proyecto.
 | `python tools/validate.py` | Valida el contenido de `data/`. Ver abajo todo lo que comprueba. |
 | `python tools/check_version.py` | Dice si hace falta subir `VERSION` en `sw.js`. |
 | `python tools/test_check_version.py` | Prueba lo anterior y el hook en un repositorio temporal. |
+| `python tools/test_progress.py` | **El que manda antes de publicar contenido.** Monta dos progresos realistas con el contenido de `origin/main` y los abre con el contenido nuevo: exige que palabras, frases, fichas, medallas, retos, canciones, días, stats y la etapa vista queden idénticos. Si falla, se corrige el contenido, nunca el test. |
 | `python tools/test_validate.py` | Prueba el validador **al revés**: estropea el contenido a propósito y exige que salte el error que toca. Trabaja siempre sobre una copia temporal, nunca sobre `data/`. |
 | `python tools/e2e.py` | Prueba la app entera en Chromium: convivencia con otras apps, prefijos, copia de seguridad, borrado, sin conexión, actualización automática, llegar a todo lo nuevo del día, el rocódromo y la lagartija del mapa. |
 | `python tools/e2e.py --solo=lagartija` | Una sola sección, en segundos. Admite `tandas`, `gym`, `lagartija` y `migracion`. |
