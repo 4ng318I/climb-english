@@ -64,7 +64,7 @@ antes que enseñar una pronunciación equivocada.
 
 ### Escuchar cualquier palabra (para ti, no para ella)
 
-En **Mayores** hay un buscador de las 330 palabras del banco con su altavoz, estén
+En **Mayores** hay un buscador de las 426 palabras del banco con su altavoz, estén
 desbloqueadas o no. Sirve para comprobar cómo suena algo sin esperar a que ella llegue a esa
 palabra jugando. No toca su progreso: ni descubre la palabra, ni la cuenta, ni la mete en
 los repasos.
@@ -156,7 +156,7 @@ Dictados muy cortos de palabras que ya domina, con teclado grande en pantalla.
 
 ### 📚 Trucos de gramática
 
-**95 fichas en total: 18 reglas y 77 trucos.** Al día se abren como mucho **una regla y dos
+**124 fichas en total: 24 reglas y 100 trucos.** Al día se abren como mucho **una regla y dos
 trucos**: la regla monta frases («la palabrita que acompaña», nunca «verbo auxiliar») y el
 truco es un hallazgo suelto y corto, del tipo «la b de *climb* no se oye» o «*to*, *too* y
 *two* suenan igual». Todo con dibujos y sin tecnicismos. Las ya vistas se pueden repetir
@@ -193,8 +193,8 @@ De arriba abajo:
   distintos ha probado.
 - **Tu siguiente paso.** Lo más útil para ti: dice con números exactos qué falta para
   completar el agarre actual y para subir de etapa, y qué le queda nuevo para hoy.
-- **Mi camino a la cima.** La montaña. Cada agarre es un bloque temático (20 en total) y cada
-  color, una etapa (7). Tocando un agarre se ve cuánto lleva de él. **La lagartija no se
+- **Mi camino a la cima.** La montaña. Cada agarre es un bloque temático (26 en total) y cada
+  color, una etapa (8). Tocando un agarre se ve cuánto lleva de él. **La lagartija no se
   agarra al bloque: va por el sendero**, en el punto exacto que le toca según las palabras
   que lleva de ese bloque, y llega al agarre siguiente justo cuando lo completa. Al abrir el
   mapa sube deslizándose desde donde se quedó la última vez, con el trozo ya subido pintado
@@ -205,7 +205,7 @@ De arriba abajo:
 - **Mi diario de escalada.** Un sello por cada día que ha jugado, con un punto por palabra y
   un cuadradito por frase. **Los días que no entra no aparecen**: no hay rachas que romper. A
   partir de cuatro días con palabras nuevas aparece además una gráfica.
-- **Mis medallas.** 36 en total; las que faltan se ven en gris con la pista de cómo lograrlas.
+- **Mis medallas.** 41 en total; las que faltan se ven en gris con la pista de cómo lograrlas.
 
 ### Lo bien que lo hace
 
@@ -242,15 +242,21 @@ Subir de etapa pide descubrir **todas las palabras y todas las frases** de sus b
 | 5 El desplome | 9–11 | 52 | 18 | 18 | 7 | 45 % |
 | 6 La cornisa | 12–15 | 66 | 24 | 24 | 9 | 60 % |
 | 7 La cima A1 | 16–20 | 80 | 30 | 30 | 10 | 70 % |
-| **Total** | **1–20** | **330** | **120** | **120** | **44** | **70 %** |
+| 8 Más allá de la cima | 21–26 | 96 | 36 | 36 | 12 | 70 % |
+| **Total** | **1–26** | **426** | **156** | **156** | **56** | **70 %** |
 
 **Las frases van en dos grupos.** Las *del camino* son las que hay que descubrir para subir
 de etapa. Las *de práctica* son otras tantas que salen en los juegos y en el rocódromo pero
 no cierran nada: están para que haya material de sobra con el que repasar sin que las frases
 se conviertan en el cuello de botella.
 
-Al ritmo máximo (8 palabras y 3 frases al día), el camino entero son unas seis semanas. La
+Al ritmo máximo (8 palabras y 3 frases al día), el camino entero son unas ocho semanas. La
 primera etapa es corta a propósito: es la que decide si sigue o lo deja.
+
+**La etapa 8 va después de la cima.** El camino A1 de verdad acaba en la 7; la 8 es material
+de más para quien llegue arriba y quiera seguir, con el mismo 70 % de interfaz en inglés. Si
+alguien tiene ya la etapa 7 coronada, sigue estando coronada y sus medallas siguen suyas: lo
+que cambia es que la app deja de decirle que no queda montaña.
 
 **La interfaz se va pasando al inglés sola.** Empieza todo en español y, al coronar cada
 etapa, parte de los textos cambian a inglés (primero los más repetidos: «¡Muy bien!» →
