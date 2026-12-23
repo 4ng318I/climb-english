@@ -95,7 +95,7 @@ export function nivelJuego() {
 export const tamanoJuego = (base, tope = 99) => Math.min(base + nivelJuego(), tope);
 
 // --- El reto de saltarse un bloque que ya se sabe ---
-// Ana llega al camino sabiendo cosas de clase (los números, los colores) y tener que
+// La alumna llega al camino sabiendo cosas de clase (los números, los colores) y tener que
 // aprenderlas de nuevo a 8 palabras al día la aburre. El reto le deja demostrarlo y
 // seguir. El camino, el mapa y las medallas siguen en pie: lo que cambia es que no
 // repite lo que ya sabe.

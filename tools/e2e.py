@@ -810,7 +810,7 @@ def prueba_punteria(navegador, url):
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
 
-    # --- Lo que ve Ana ---
+    # --- Lo que ve la alumna ---
     page.goto(url + "#progress")
     page.wait_for_selector(".panel.aim", timeout=25000)
     aim = page.locator(".panel.aim").inner_text()

@@ -1,6 +1,6 @@
 // EL RETO DEL BLOQUE: demostrar que ya sabes estas palabras y saltártelas.
 //
-// Por qué existe: Ana llega sabiendo cosas de clase (los números, los colores) y tener
+// Por qué existe: la alumna llega sabiendo cosas de clase (los números, los colores) y tener
 // que aprenderlas otra vez a 8 palabras al día la aburre y la desmotiva. Aquí lo
 // demuestra y sigue. El camino no desaparece: el mapa, las etapas y las medallas
 // siguen contando igual, solo que no repite lo que ya sabe.
