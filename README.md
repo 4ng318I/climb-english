@@ -156,7 +156,7 @@ Dictados muy cortos de palabras que ya domina, con teclado grande en pantalla.
 
 ### 📚 Trucos de gramática
 
-**124 fichas en total: 24 reglas y 100 trucos.** Al día se abren como mucho **una regla y dos
+**124 fichas en total: 26 reglas y 98 trucos.** Al día se abren como mucho **una regla y dos
 trucos**: la regla monta frases («la palabrita que acompaña», nunca «verbo auxiliar») y el
 truco es un hallazgo suelto y corto, del tipo «la b de *climb* no se oye» o «*to*, *too* y
 *two* suenan igual». Todo con dibujos y sin tecnicismos. Las ya vistas se pueden repetir
